@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ORIGEN · planes.html · v3.21 · 2026-12-07 · se quita el plan Arranque; las redes arrancan en Esencial $350.000 · v3.20 · 2026-11-26 · web a medida desde $200.000, app PWA desde $500.000 · v3.19 · 2026-11-26 · app desde $500.000 · v3.18 · 2026-11-26 · app: descripción con turnos, menú, club y avisos · v3.17 · 2026-11-26 · ORIGEN Full con precio de lista tachado y ahorro · v3.16 · 2026-11-26 · ORIGEN Full preseleccionado y con comparación de precio por separado · v3.15 · 2026-11-26 · tarifario coherente (sesión $50.000/h, reels, app, auditoría) · v3.14 · 2026-11-26 · catálogo completo con filtros y presupuesto (precios en catalogo.js), precios de extras y web actualizados · v3.13 · 2026-11-26 · set de grabación $30.000 la hora en contenido y como extra del plan · v3.12 · 2026-11-26 · se quitan las preguntas de Cámaras (Tech oculto), flechas y puntos solo si hacen falta, sesión de fotos o video $30.000 la hora (mínimo 2 h) · v3.11 · 2026-11-26 · plan Arranque $100.000 (publicamos lo que mandás) y Esencial con 1 sesión de producción por mes · v3.10 · 2026-11-19 · Google Tag Manager · v3.9 · 2026-11-19 · ORIGEN Tech oculto (en armado) · v3.8 · 2026-11-19 · web por suscripción: base $30.000 (Profesional $30.000, Recomendado $40.000, Tienda $55.000), extras sin cambios · v3.7 · 2026-11-19 · planes de redes Esencial $350.000 / Crecimiento $590.000 / Full $900.000, Solo Contenido $100.000, extras de posicionamiento · v3.6 · SEO: preguntas para Google · 2026-11-02 · revisión: preguntas sin texto cortado, menú con sectores, números legibles -->
+<!-- ORIGEN · planes.html · v3.22 · 2026-12-07 · Crecimiento queda como plan recomendado (y es el que se muestra al abrir) · v3.21 · 2026-12-07 · se quita el plan Arranque; las redes arrancan en Esencial $350.000 · v3.20 · 2026-11-26 · web a medida desde $200.000, app PWA desde $500.000 · v3.19 · 2026-11-26 · app desde $500.000 · v3.18 · 2026-11-26 · app: descripción con turnos, menú, club y avisos · v3.17 · 2026-11-26 · ORIGEN Full con precio de lista tachado y ahorro · v3.16 · 2026-11-26 · ORIGEN Full preseleccionado y con comparación de precio por separado · v3.15 · 2026-11-26 · tarifario coherente (sesión $50.000/h, reels, app, auditoría) · v3.14 · 2026-11-26 · catálogo completo con filtros y presupuesto (precios en catalogo.js), precios de extras y web actualizados · v3.13 · 2026-11-26 · set de grabación $30.000 la hora en contenido y como extra del plan · v3.12 · 2026-11-26 · se quitan las preguntas de Cámaras (Tech oculto), flechas y puntos solo si hacen falta, sesión de fotos o video $30.000 la hora (mínimo 2 h) · v3.11 · 2026-11-26 · plan Arranque $100.000 (publicamos lo que mandás) y Esencial con 1 sesión de producción por mes · v3.10 · 2026-11-19 · Google Tag Manager · v3.9 · 2026-11-19 · ORIGEN Tech oculto (en armado) · v3.8 · 2026-11-19 · web por suscripción: base $30.000 (Profesional $30.000, Recomendado $40.000, Tienda $55.000), extras sin cambios · v3.7 · 2026-11-19 · planes de redes Esencial $350.000 / Crecimiento $590.000 / Full $900.000, Solo Contenido $100.000, extras de posicionamiento · v3.6 · SEO: preguntas para Google · 2026-11-02 · revisión: preguntas sin texto cortado, menú con sectores, números legibles -->
 <html lang="es">
 <head>
 <!-- Google Tag Manager -->
@@ -1919,7 +1919,7 @@ body{font-variant-numeric:lining-nums}
         customBox.style.display = customBox.style.display==='none' ? 'block' : 'none';
       });
       // al cargar, sincroniza el base-card con el primer plan de precio fijo (si lo hay)
-      var initial = packages.filter(function(p){return p.price!==undefined;})[0];
+      var fijos = packages.filter(function(p){return p.price!==undefined;}), initial = fijos.filter(function(p){return p.sel;})[0] || fijos[0];
       if(initial) paintTier(initial);
     }
     var proMotivo=proPanel.querySelector('.pro-motivo');
@@ -2054,7 +2054,7 @@ body{font-variant-numeric:lining-nums}
       'Configuración inicial de Google Maps',
       'Informe mensual básico'
     ]},
-    {key:'crecimiento', name:'Crecimiento', price:590000, includes:[
+    {key:'crecimiento', name:'Crecimiento', price:590000, sel:true, tag:'Recomendación ORIGEN', includes:[
       '12 publicaciones para el feed',
       '4 reels grabados y editados',
       '12 historias individuales',
@@ -2064,7 +2064,7 @@ body{font-variant-numeric:lining-nums}
       'Actualización mensual de Google Maps',
       'Calendario editorial e informe'
     ]},
-    {key:'full', name:'ORIGEN Full', price:900000, sel:true, tag:'Recomendación ORIGEN', was:valorFull(), note:'Equipo externo de marketing de tu negocio. El precio tachado suma, a precios de lista, Crecimiento + Meta Ads + comunidad + ficha de Google + auditoría por separado. La inversión publicitaria va aparte. La cobertura mensual de evento reemplaza una de las jornadas de grabación.', includes:[
+    {key:'full', name:'ORIGEN Full', price:900000, tag:'El más completo', was:valorFull(), note:'Equipo externo de marketing de tu negocio. El precio tachado suma, a precios de lista, Crecimiento + Meta Ads + comunidad + ficha de Google + auditoría por separado. La inversión publicitaria va aparte. La cobertura mensual de evento reemplaza una de las jornadas de grabación.', includes:[
       '16 publicaciones para el feed',
       '8 reels grabados, editados y publicados',
       '20 historias individuales',
