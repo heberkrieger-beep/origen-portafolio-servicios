@@ -1,4 +1,4 @@
-/* ORIGEN · catalogo.js · v1.5 · 2026-11-26 · web a medida desde $200.000, app PWA desde $500.000 · v1.4 · 2026-11-26 · app desde $500.000 · v1.3 · 2026-11-26 · app con turnos, menú, club y avisos · v1.2 · 2026-11-26 · tarifario coherente: sesión $50.000/h, reels, app, auditoría · v1.1 · 2026-11-26 · FUENTE ÚNICA DE PRECIOS (planes.html y portal.html leen de acá).
+/* ORIGEN · catalogo.js · v1.6 · 2026-12-07 · se quita el plan Arranque; las redes arrancan en Esencial $350.000 · v1.5 · 2026-11-26 · web a medida desde $200.000, app PWA desde $500.000 · v1.4 · 2026-11-26 · app desde $500.000 · v1.3 · 2026-11-26 · app con turnos, menú, club y avisos · v1.2 · 2026-11-26 · tarifario coherente: sesión $50.000/h, reels, app, auditoría · v1.1 · 2026-11-26 · FUENTE ÚNICA DE PRECIOS (planes.html y portal.html leen de acá).
    Para cambiar un precio: editá solo el número `p` (o los de `o`) y subí este archivo.
    m: 'mes' = mensual · 'unico' = pago único · 'hora' = por hora · 'cotizar' = se cotiza (p: null)
    ds: true = "desde"  ·  o: opciones [nombre, precio]  ·  pub: la inversión publicitaria va aparte
@@ -9,7 +9,7 @@
       ['audio', 'Audiovisual'], ['web', 'Web'], ['auto', 'Automatización e IA'], ['consul', 'Consultoría'], ['turismo', 'Turismo']],
     items: [
       /* REDES */
-      { id: 'planes', c: 'redes', n: 'Gestión de redes (4 planes)', d: 'Arranque, Esencial, Crecimiento y ORIGEN Full: elegís cuánto trabajo hacemos por vos.', m: 'mes', p: 100000, ds: true, inc: ['Desde publicar lo que mandás hasta un equipo de marketing completo', 'Diseño, reels, producción y reportes según el plan'], ir: 'redes', t: ['turismo'] },
+      { id: 'planes', c: 'redes', n: 'Gestión de redes (3 planes)', d: 'Esencial, Crecimiento y ORIGEN Full: elegís cuánto trabajo hacemos por vos.', m: 'mes', p: 350000, ds: true, inc: ['Desde producción propia todos los meses hasta un equipo de marketing completo', 'Diseño, reels, producción y reportes según el plan'], ir: 'redes', t: ['turismo'] },
       { id: 'red-extra', c: 'redes', n: 'Red social adicional', d: 'Sumá Facebook, TikTok, YouTube, LinkedIn o Threads a tu gestión.', m: 'mes', p: 100000, inc: ['Contenido adaptado a cada plataforma', 'Programación y publicación'] },
       { id: 'community', c: 'redes', n: 'Community management', d: 'Respondemos comentarios y mensajes por vos, en horario acordado.', m: 'mes', p: 120000, inc: ['Comentarios y mensajes', 'Derivación de consultas a tu WhatsApp'] },
       { id: 'rebranding', c: 'redes', n: 'Rebranding de perfiles', d: 'Rearmamos tus perfiles: foto, bio, destacados, paleta y plantillas.', m: 'unico', p: 120000, inc: ['Foto, bio y destacados', 'Paleta y plantillas'] },
@@ -76,7 +76,7 @@
       { id: 'tur-admin', c: 'turismo', n: 'Administración digital de alojamientos', d: 'Consultas, reservas, Airbnb, Booking y canales: nos ocupamos nosotros.', m: 'cotizar', p: null, prop: true, inc: ['Gestión de plataformas y reservas', 'Atención de consultas'] }
     ]
   };
-  C.planes = { arranque: 100000, esencial: 350000, crecimiento: 590000, full: 900000 }; /* los 4 planes de gestión de redes */
+  C.planes = { esencial: 350000, crecimiento: 590000, full: 900000 }; /* los 3 planes de gestión de redes */
   C.por = {}; C.items.forEach(function (x) { C.por[x.id] = x; });
   var $ = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   C.min = function (x) { return x.o ? Math.min.apply(0, x.o.map(function (a) { return a[1]; })) : x.p; };
