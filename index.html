@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ORIGEN · index.html · v7.0 · 2026-12-08 · portada nueva "Todo pasa por una pantalla": celular 3D con scroll en 5 escenas (sin nombres de clientes ni cifras inventadas). La portada v6.16 quedó en inicio-anterior.html -->
+<!-- ORIGEN · index.html · v7.1 · 2026-12-08 · palabra gigante legible (arriba, letra por letra), fotos fuera del titular, más movimiento · v7.0 · 2026-12-08 · portada nueva "Todo pasa por una pantalla": celular 3D con scroll en 5 escenas (sin nombres de clientes ni cifras inventadas). La portada v6.16 quedó en inicio-anterior.html -->
 <html lang="es-AR">
 <head>
 <!-- Google Tag Manager -->
@@ -190,17 +190,21 @@ a{color:inherit}
 .escenario[data-ch="3"]{--bg:var(--crema2);--fg:var(--negro);--acento:#9C7A3C}
 .escenario[data-ch="4"]{--bg:#0B0B0A;--fg:var(--crema);--acento:var(--tv)}
 
-.gigante{position:absolute;left:var(--cx,50%);top:50%;transform:translate(-50%,-54%);z-index:1;white-space:nowrap;pointer-events:none;
-  font:400 clamp(7rem,21vw,26rem)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase}
-.gigante span{position:absolute;left:50%;top:50%;transform:translate(-50%,-40%) scale(.96);opacity:0;color:var(--acento);
-  transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.gigante span.hueca{color:transparent;-webkit-text-stroke:2px var(--acento)}
-.gigante span.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* palabra gigante: arriba, para que el celular solo tape el pie de las letras; se deriva con el scroll y entra letra por letra */
+.gigante{position:absolute;left:var(--cx,50%);top:31%;z-index:1;white-space:nowrap;pointer-events:none;
+  transform:translate(calc(-50% + (.5 - var(--lp,.5)) * 6vw),-50%);
+  font:400 clamp(6rem,19vw,24rem)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase}
+.gigante span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;color:var(--acento);transition:opacity .5s ease}
+.gigante span.on{opacity:1}
+.gigante span i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.45em) rotate(5deg);
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s ease;transition-delay:calc(var(--i,0) * 70ms)}
+.gigante span.on i{opacity:1;transform:none}
 .escenario[data-ch="1"] .gigante span,.escenario[data-ch="3"] .gigante span{color:var(--negro)}
 
 /* teléfono 3D */
-.telefono-wrap{position:absolute;left:var(--cx,50%);top:50%;z-index:3;transform:translate(-50%,-50%);transform-style:preserve-3d}
-.telefono{--rx:0deg;--ry:0deg;width:clamp(190px,min(19vw,35vh),280px);aspect-ratio:9/19.3;position:relative;transform-style:preserve-3d;
+@keyframes boya{50%{translate:0 -12px}}
+.telefono-wrap{position:absolute;left:var(--cx,50%);top:63%;z-index:3;transform:translate(-50%,-50%);transform-style:preserve-3d;animation:boya 6s ease-in-out infinite}
+.telefono{--rx:0deg;--ry:0deg;width:clamp(180px,min(17vw,31vh),250px);aspect-ratio:9/19.3;position:relative;transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry));will-change:transform}
 .telefono .cuerpo{position:absolute;inset:0;border-radius:15% / 7%;background:linear-gradient(145deg,#3a362f,#121110 45%,#2b2822);
   padding:3.2%;box-shadow:0 0 0 1.5px #5d5547 inset,0 40px 80px -20px rgba(0,0,0,.65),0 18px 30px -18px rgba(0,0,0,.5)}
@@ -286,11 +290,13 @@ a{color:inherit}
 
 /* flotantes */
 .flota{position:absolute;z-index:4;pointer-events:none;opacity:0;--d:1;--r:0deg;
-  transform:translate(calc(var(--mx) * var(--d) * 26px),calc(var(--my) * var(--d) * 20px)) rotate(var(--r)) scale(.7);
-  transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.flota.on{opacity:1;transform:translate(calc(var(--mx) * var(--d) * 26px),calc(var(--my) * var(--d) * 20px)) rotate(var(--r)) scale(1)}
+  transform:translate(calc(var(--mx) * var(--d) * 26px),calc(var(--my) * var(--d) * 20px + (var(--lp,.5) - .5) * var(--d) * -70px)) rotate(var(--r)) scale(.7);
+  transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);animation:boya 7s ease-in-out infinite}
+.flota.on{opacity:1;transform:translate(calc(var(--mx) * var(--d) * 26px),calc(var(--my) * var(--d) * 20px + (var(--lp,.5) - .5) * var(--d) * -70px)) rotate(var(--r)) scale(1)}
 .flota.atras{z-index:2}
-.polaroid{background:#fbf8f1;padding:8px 8px 30px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);width:clamp(110px,12vw,190px)}
+/* lugares fijos alrededor del celular, fuera del titular y de la palabra gigante */
+.s1{left:35%;top:54%}.s2{right:13%;top:52%;animation-delay:-2s}.s3{left:45%;bottom:3%;animation-delay:-4s}.s4{right:3%;bottom:4%;animation-delay:-5.5s}
+.polaroid{background:#fbf8f1;padding:8px 8px 30px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);width:clamp(100px,10vw,170px)}
 .polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%}
 .polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:italic 600 .95rem var(--serif);color:#2a241a}
 .sticker{background:#fff;color:#111;border-radius:16px;padding:10px 14px;font:500 .85rem/1.2 var(--sans);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
@@ -323,7 +329,7 @@ a{color:inherit}
 .indice button[aria-current="true"]{opacity:1}
 .indice button[aria-current="true"]::before{transform:none;background:var(--acento)}
 .indice button:focus-visible{outline:2px solid var(--tv);outline-offset:4px}
-.bajar{position:absolute;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+.bajar{position:absolute;z-index:6;right:var(--gutter);bottom:18px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
   opacity:.6;transition:opacity .4s}
 .bajar::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:currentColor;animation:baja 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes baja{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -331,9 +337,10 @@ a{color:inherit}
 
 @media (max-width:760px){
   .escenario{--cx:50%}
-  .telefono{width:min(44vw,34svh,200px)}
-  .telefono-wrap{top:40%}
-  .gigante{top:40%;font-size:clamp(5.5rem,34vw,12rem)}
+  .telefono{width:min(40vw,29svh,180px)}
+  .telefono-wrap{top:45%}
+  .gigante{top:20%;font-size:clamp(5rem,29vw,11rem)}
+  .s1{left:2%;top:33%;right:auto;bottom:auto}.s2{right:2%;top:29%;left:auto;bottom:auto}
   .capitulo{left:0;right:0;bottom:0;width:auto;padding:70px 16px 22px;
     background:linear-gradient(to top,var(--bg) 62%,color-mix(in srgb,var(--bg) 0%,transparent))}
   .capitulo h1,.capitulo h2{font-size:clamp(1.9rem,9vw,2.6rem)}
@@ -468,32 +475,32 @@ section.bloque{padding:clamp(80px,14vh,160px) var(--gutter);position:relative}
     <div class="gigante" aria-hidden="true">
       <span class="on" data-ch="0">Origen</span>
       <span data-ch="1">Redes</span>
-      <span class="hueca" data-ch="2">Web</span>
+      <span data-ch="2">Web</span>
       <span data-ch="3">Foto</span>
       <span data-ch="4">Vivo</span>
     </div>
 
     <!-- flotantes (decorativos) -->
-    <figure class="flota polaroid atras" data-ch="0" style="left:7%;top:9%;--r:-8deg;--d:1.6"><img src="inicio/cr_6120.webp" alt=""><figcaption>Gastronomía</figcaption></figure>
-    <figure class="flota polaroid" data-ch="0" style="right:12%;top:12%;--r:6deg;--d:-1.2"><img src="inicio/pad_3599.webp" alt=""><figcaption>Deportes</figcaption></figure>
-    <figure class="flota polaroid solo-desk" data-ch="0" style="right:20%;bottom:10%;--r:-5deg;--d:2"><img src="inicio/or_cabanas.webp" alt=""><figcaption>Turismo</figcaption></figure>
-    <figure class="flota polaroid atras solo-desk" data-ch="0" style="left:41%;top:9%;--r:-9deg;--d:-.8"><img src="inicio/da_9274.webp" alt=""><figcaption>Vinos</figcaption></figure>
+    <figure class="flota polaroid s1" data-ch="0" style="--r:-7deg;--d:1.6"><img src="inicio/cr_6120.webp" alt=""><figcaption>Gastronomía</figcaption></figure>
+    <figure class="flota polaroid s2" data-ch="0" style="--r:6deg;--d:-1.2"><img src="inicio/pad_3599.webp" alt=""><figcaption>Deportes</figcaption></figure>
+    <figure class="flota polaroid atras s3 solo-desk" data-ch="0" style="--r:5deg;--d:-.8"><img src="inicio/da_9274.webp" alt=""><figcaption>Vinos</figcaption></figure>
+    <figure class="flota polaroid s4 solo-desk" data-ch="0" style="--r:-5deg;--d:2"><img src="inicio/or_cabanas.webp" alt=""><figcaption>Turismo</figcaption></figure>
 
-    <div class="flota sticker" data-ch="1" style="right:16%;top:20%;--r:4deg;--d:1.4">❤ Le gusta a tus clientes</div>
-    <div class="flota sticker oro" data-ch="1" style="right:24%;bottom:24%;--r:-6deg;--d:-1.2"><b>+</b> seguidores nuevos</div>
-    <div class="flota sticker solo-desk" data-ch="1" style="left:40%;top:12%;--r:-4deg;--d:1">“¿Tienen mesa para hoy?” 💬</div>
+    <div class="flota sticker s1" data-ch="1" style="--r:-4deg;--d:1.4">❤ Le gusta a tus clientes</div>
+    <div class="flota sticker oro s2" data-ch="1" style="--r:5deg;--d:-1.2"><b>+</b> seguidores nuevos</div>
+    <div class="flota sticker s4 solo-desk" data-ch="1" style="--r:-3deg;--d:1">“¿Tienen mesa para hoy?” 💬</div>
 
-    <div class="flota sticker oscuro" data-ch="2" style="right:15%;top:22%;--r:3deg;--d:1.3">📅 Turnos y reservas</div>
-    <div class="flota sticker oro" data-ch="2" style="right:22%;bottom:22%;--r:-5deg;--d:-1.4">Botón de WhatsApp</div>
-    <div class="flota sticker oscuro solo-desk" data-ch="2" style="left:40%;top:14%;--r:-6deg;--d:.9">Cobros con Mercado Pago</div>
+    <div class="flota sticker oscuro s1" data-ch="2" style="--r:3deg;--d:1.3">📅 Turnos y reservas</div>
+    <div class="flota sticker oro s2" data-ch="2" style="--r:-5deg;--d:-1.4">Botón de WhatsApp</div>
+    <div class="flota sticker oscuro s4 solo-desk" data-ch="2" style="--r:-6deg;--d:.9">Cobros con Mercado Pago</div>
 
-    <figure class="flota polaroid" data-ch="3" style="right:13%;top:14%;--r:7deg;--d:-1.3"><img src="inicio/mk-gondola-de-vinos.webp" alt=""><figcaption>Vinoteca</figcaption></figure>
-    <figure class="flota polaroid atras solo-desk" data-ch="3" style="right:24%;bottom:8%;--r:-6deg;--d:1.6"><img src="inicio/da_9274.webp" alt=""><figcaption>Producto</figcaption></figure>
-    <div class="flota sticker oscuro" data-ch="3" style="left:40%;top:13%;--r:-4deg;--d:1">📍 Set propio · Jangadero 233</div>
+    <div class="flota sticker oscuro s1" data-ch="3" style="--r:-4deg;--d:1">📍 Set propio · Jangadero 233</div>
+    <figure class="flota polaroid s2" data-ch="3" style="--r:7deg;--d:-1.3"><img src="inicio/mk-gondola-de-vinos.webp" alt=""><figcaption>Vinoteca</figcaption></figure>
+    <figure class="flota polaroid atras s3 solo-desk" data-ch="3" style="--r:-6deg;--d:1.6"><img src="inicio/da_9274.webp" alt=""><figcaption>Producto</figcaption></figure>
 
-    <img class="flota logo-card" data-ch="4" src="inicio/pz_sessions.webp" alt="" style="right:14%;top:16%;--r:6deg;--d:-1.4">
-    <img class="flota logo-card solo-desk" data-ch="4" src="inicio/pz_en5.webp" alt="" style="right:25%;bottom:12%;--r:-5deg;--d:1.5">
-    <div class="flota sticker tv" data-ch="4" style="left:40%;top:13%;--r:-3deg;--d:1"><b>Presentado por</b> tu marca</div>
+    <div class="flota sticker tv s1" data-ch="4" style="--r:-3deg;--d:1"><b>Presentado por</b> tu marca</div>
+    <img class="flota logo-card s2" data-ch="4" src="inicio/pz_sessions.webp" alt="" style="--r:6deg;--d:-1.4">
+    <img class="flota logo-card s4 solo-desk" data-ch="4" src="inicio/pz_en5.webp" alt="" style="--r:-5deg;--d:1.5">
 
     <div class="telefono-wrap">
       <div class="telefono" role="img" aria-label="Celular que muestra, según la sección, notificaciones, un perfil de Instagram, una página web, la cámara y una transmisión en vivo">
@@ -716,6 +723,12 @@ section.bloque{padding:clamp(80px,14vh,160px) var(--gutter);position:relative}
   const top = document.querySelector('.top');
   const tel = document.querySelector('.telefono');
   const N = 5;
+  // palabra gigante letra por letra (texto propio del archivo, sin datos de usuario)
+  esc.querySelectorAll('.gigante span').forEach(sp => {
+    const letras = [...sp.textContent];
+    sp.textContent = '';
+    letras.forEach((c, i) => { const l = document.createElement('i'); l.textContent = c; l.style.setProperty('--i', i); sp.append(l); });
+  });
   const porCh = sel => [...esc.querySelectorAll(sel)];
   const grupos = ['.gigante span', '.capa', '.flota', '.capitulo'].map(porCh).flat();
   const botones = [...esc.querySelectorAll('.indice button')];
@@ -788,6 +801,8 @@ section.bloque{padding:clamp(80px,14vh,160px) var(--gutter);position:relative}
       tel.style.setProperty('--rx', (-py * 10).toFixed(2) + 'deg');
       esc.style.setProperty('--mx', px.toFixed(3));
       esc.style.setProperty('--my', py.toFixed(3));
+      const t = Math.min(prog * N, N - 0.001);
+      esc.style.setProperty('--lp', (t - Math.floor(t)).toFixed(3));
     }
     requestAnimationFrame(frame);
   }
