@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ORIGEN · esports.html · v2.2 · 2026-12-27 · sección con los juegos propios para jugar en el navegador (juegos/) · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
+<!-- ORIGEN · esports.html · v3.0 · 2026-12-27 · portada con los juegos propios; se saca el torneo de FIFA, que ya pasó (inscripción y pago) · v2.2 · 2026-12-27 · sección con los juegos propios para jugar en el navegador (juegos/) · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
 <html lang="es">
 <head>
 <!-- Google Tag Manager -->
@@ -7,12 +7,12 @@
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORIGEN E-Sports · Torneos gaming en Iguazú · Inscripción online</title>
+<title>ORIGEN E-Sports · Juegos online hechos en Iguazú</title>
 <link rel="canonical" href="https://agencia-origen.online/esports.html">
-<meta name="description" content="ORIGEN E-Sports: torneos de FIFA, Counter-Strike, Age of Empires y Sim Racing en Puerto Iguazú. Torneo de FIFA con PS5 de premio: inscribite y pagá online con Mercado Pago.">
+<meta name="description" content="Jugá gratis a Fierros (carreras y tuning) y Party Bash (minijuegos de a cuatro) en el navegador. Juegos hechos en Puerto Iguazú por ORIGEN, más la liga de Sim Racing.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="ORIGEN">
-<meta property="og:title" content="ORIGEN E-Sports · Torneo de FIFA con PS5 de premio"><meta property="og:description" content="1° premio PS5 · 2° premio $100.000. Inscribite online y pagá con Mercado Pago.">
-<meta property="og:url" content="https://agencia-origen.online/esports.html"><meta property="og:image" content="https://agencia-origen.online/og-esports.jpg">
+<meta property="og:title" content="ORIGEN E-Sports · Jugá a Fierros y Party Bash"><meta property="og:description" content="Nuestros juegos, gratis y sin instalar nada. En la compu o en el celular, solo o con amigos.">
+<meta property="og:url" content="https://agencia-origen.online/esports.html"><meta property="og:image" content="https://agencia-origen.online/og-esports-juegos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-tv-s.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,6 @@ body{font-family:'Barlow',system-ui,sans-serif;color:var(--tx);line-height:1.6;-
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 img{display:block;max-width:100%}
-[hidden]{display:none!important}
 h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.5px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 .skip{position:absolute;left:-999px;top:0;background:var(--lime);color:#111;padding:10px 16px;z-index:3000}.skip:focus{left:10px}
@@ -40,62 +39,24 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #101018,0 0 34px rgba(215,242,58,.7)}
 .btn.sec{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 2px var(--cy),0 0 18px rgba(39,211,255,.35)}
 .btn.sec:hover{box-shadow:inset 0 0 0 2px var(--cy),0 0 30px rgba(39,211,255,.65)}
-.btn[disabled]{opacity:.6;cursor:wait;transform:none}
 .nav .btn{padding:9px 20px;font-size:16px}
 .kw{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
 .neo{background:linear-gradient(90deg,#fff 0%,#fff 35%,var(--mg) 62%,var(--cy) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,47,208,.35))}
 /* HERO */
-.hero{padding:70px 0 60px;position:relative}
+.hero{padding:44px 0 56px;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(54px,8.4vw,118px);margin-bottom:20px}
-.lead{font-size:19px;color:var(--mut);max-width:52ch}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
-.chip{border-radius:12px;padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:21px;text-transform:uppercase;letter-spacing:.5px;border:2px solid}
-.chip.l{border-color:var(--lime);color:var(--lime);box-shadow:0 0 16px rgba(215,242,58,.3)}
-.chip.m{border-color:var(--mg);color:#fff;box-shadow:0 0 16px rgba(255,47,208,.35)}
-.chip.c{border-color:var(--cy);color:#fff;box-shadow:0 0 16px rgba(39,211,255,.3)}
+.hero .wrap{position:relative}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px 48px;flex-wrap:wrap;margin-bottom:28px}
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.lead{font-size:19px;color:var(--mut);max-width:44ch}
 .acts{display:flex;gap:14px;flex-wrap:wrap}
-.flyer{border-radius:22px;padding:6px;background:linear-gradient(135deg,var(--mg),var(--vio),var(--cy));box-shadow:0 0 60px rgba(123,60,255,.5);max-width:440px;justify-self:center}
-.flyer img{border-radius:17px;width:100%;height:auto}
 /* SECCIONES */
 section{padding:72px 0;scroll-margin-top:70px}
 .sh{margin-bottom:34px}
 .sh h2{font-size:clamp(38px,5.6vw,68px)}
 .sh p{color:var(--mut);margin-top:10px;max-width:60ch;font-size:18px}
-/* TORNEO */
-.torneo{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
-.panel{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:30px}
-.panel h3{font-size:34px;margin-bottom:6px}
-.sub{color:var(--mut);margin-bottom:20px}
-.premio{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:16px;padding:14px 18px;margin-bottom:12px;border:2px solid;background:rgba(0,0,0,.35)}
-.premio span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:17px;letter-spacing:1px}
-.premio b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:34px;line-height:1}
-.premio.p1{border-color:var(--gold);box-shadow:0 0 22px rgba(255,201,51,.35)}.premio.p1 span{color:var(--gold)}
-.premio.p2{border-color:var(--mg);box-shadow:0 0 22px rgba(255,47,208,.3)}.premio.p2 span{color:var(--mg)}
-.premio.p3{border-color:var(--cy)}.premio.p3 span{color:var(--cy)}
-.insc{display:flex;justify-content:space-between;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;border:2px solid var(--lime);box-shadow:0 0 22px rgba(215,242,58,.28);margin:18px 0 8px;background:rgba(0,0,0,.35)}
-.insc span{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-.insc b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:38px;color:var(--lime);line-height:1}
-.fecha{display:flex;gap:10px;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:1px;margin-top:14px}
-.cuenta{color:var(--cy);margin-top:6px;font-size:16px;font-weight:600}
-.cupo{color:var(--mg);font-weight:600;margin-top:6px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.form label{display:flex;flex-direction:column;gap:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-.form input[type=text],.form input[type=tel],.form input[type=email]{background:rgba(0,0,0,.4);color:var(--tx);border:2px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:17px;letter-spacing:0;text-transform:none}
-.form input:focus{border-color:var(--cy);outline:none;box-shadow:0 0 0 3px rgba(39,211,255,.25)}
-.form .full{grid-column:1/-1}
-.form .chk{flex-direction:row;align-items:flex-start;gap:12px;font-family:'Barlow',sans-serif;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut);line-height:1.5}
-.form .chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--lime);flex:none}
-.form input[aria-invalid=true]{border-color:#ff7a8a}
-.msg{color:var(--mut);font-size:15px;margin:10px 0}
-.msg.err{color:#ff9aa6;font-weight:600}
-.soporte{font-size:15px;color:var(--mut);margin-top:22px}
+.com .soporte{font-size:15px;margin:22px auto 0}
 .soporte a{color:var(--lime)}
-.estado{border:2px solid var(--lime);border-radius:20px;background:rgba(0,0,0,.4);padding:30px;box-shadow:0 0 36px rgba(215,242,58,.3)}
-.estado h3{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px;color:var(--lime)}
-.estado p{color:var(--mut);margin-bottom:20px}
-.sin p{color:var(--mut);margin-bottom:18px}
 /* JUEGOS */
 .juegos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .jg{position:relative;border-radius:20px;padding:26px 24px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:10px;overflow:hidden}
@@ -105,20 +66,15 @@ section{padding:72px 0;scroll-margin-top:70px}
 .jg p{color:var(--mut);font-size:16px;flex:1}
 .jg.on{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
 .est{align-self:flex-start;border-radius:999px;padding:4px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:15px}
-.est.ab{background:var(--lime);color:#101018}
 .est.pr{border:2px solid var(--line);color:var(--mut)}
 .est.rk{background:var(--cy);color:#101018}
 .jg .btn{align-self:flex-start;padding:11px 22px;font-size:17px;margin-top:6px}
-/* PASOS */
-.propios{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.propios{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;scroll-margin-top:90px}
 .pj{border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column}
-.pj img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.pj img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}@media(min-width:901px){.pj:not(.gr) img{flex:1 1 0;min-height:0;aspect-ratio:auto}.pj:not(.gr) div{flex:none}}
 .pj div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pj h3{font-size:38px}.pj p{color:var(--mut);font-size:16px;flex:1}.pj .btn{align-self:flex-start;margin-top:6px}
+.pj h2{font-size:42px}.pj.gr h2{font-size:clamp(44px,5vw,64px)}.pj.gr img{aspect-ratio:16/9}.pj p{color:var(--mut);font-size:16px;flex:1}.pj .btn{align-self:flex-start;margin-top:6px}
 .nota{color:var(--mut);font-size:15px;margin-top:18px}
-.pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:p}
-.pasos li{counter-increment:p;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:24px;font-size:17px}
-.pasos li::before{content:counter(p);display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:54px;line-height:1;color:var(--mg);text-shadow:0 0 18px rgba(255,47,208,.6);margin-bottom:8px}
 /* COMUNIDAD */
 .com{border-radius:26px;padding:44px;background:linear-gradient(120deg,rgba(255,47,208,.2),rgba(123,60,255,.25),rgba(39,211,255,.18));border:1px solid var(--line);text-align:center}
 .com h2{font-size:clamp(38px,5.6vw,66px);margin-bottom:12px}
@@ -130,8 +86,8 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
 .foot nav a:hover{color:var(--lime)}
 .foot span{font-size:13px;color:var(--mut)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:1500;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 0 0 3px #060818,0 6px 24px rgba(37,211,102,.55)}.wa:hover{transform:scale(1.06)}.wa svg{width:34px;height:34px;fill:#fff}
-@media(max-width:900px){.hero .wrap,.torneo{grid-template-columns:1fr}.flyer{max-width:380px}}
-@media(max-width:620px){.wrap{padding:0 20px}.nav{padding:10px 20px}.nav .links a:not(.btn){display:none}.hero{padding:44px 0 40px}section{padding:52px 0}.form{grid-template-columns:1fr}.panel{padding:22px}.com{padding:30px 20px}.btn{width:100%}.nav .btn{width:auto}.jg .btn{width:auto}}
+@media(max-width:900px){.propios{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:0 20px}.nav{padding:10px 20px}.nav .links a:not(.btn){display:none}.hero{padding:30px 0 36px}section{padding:52px 0}.com{padding:30px 20px}.btn{width:100%}.nav .btn{width:auto}.jg .btn{width:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -142,76 +98,36 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
 <a href="#main" class="skip">Saltar al contenido</a>
 <nav class="nav" aria-label="Principal">
   <a href="tv.html" aria-label="ORIGEN TV"><img src="logo-tv-s.webp" alt="ORIGEN TV" width="200" height="156"></a>
-  <div class="links"><a href="#jugar">Jugar</a><a href="#juegos">Torneos</a><a href="tv.html">ORIGEN TV</a><a class="btn" href="#inscripcion">Anotarme</a></div>
+  <div class="links"><a href="#juegos">Competencias</a><a href="tv.html">ORIGEN TV</a><a class="btn" href="#jugar">Jugar</a></div>
 </nav>
 <main id="main">
 <header class="hero"><div class="wrap">
-  <div>
-    <span class="kw">ORIGEN TV presenta</span>
-    <h1><span class="neo" style="display:block">ORIGEN</span><span class="neo" style="display:block">E-Sports</span></h1>
-    <p class="lead">El canal de competencias gaming de Iguazú y toda la región. Torneos, desafíos, premios y transmisiones en vivo. Sumate, competí y demostrales de qué estás hecho.</p>
-    <div class="chips" aria-label="Torneo de FIFA">
-      <span class="chip l" id="c-fecha">Sáb 12 de diciembre</span>
-      <span class="chip m">1° premio PS5</span>
-      <span class="chip c">Inscripción <span id="c-precio">$40.000</span></span>
-    </div>
-    <div class="acts"><a class="btn" id="ir" href="#inscripcion">🎮 Anotarme al torneo de FIFA</a><a class="btn sec" href="#juegos">Ver todos los juegos</a></div>
+  <div class="intro">
+    <h1><span class="neo">ORIGEN <span style="white-space:nowrap">E-Sports</span></span></h1>
+    <p class="lead">Juegos hechos en Iguazú. Se abren en el navegador, en la compu o en el celular acostado: gratis y sin instalar nada.</p>
   </div>
-  <div class="flyer"><img src="esports-flyer.webp" alt="Flyer del Torneo de FIFA de ORIGEN E-Sports: 1° premio PS5, 2° premio $100.000, inscripción $40.000, sábado 12 de diciembre" width="900" height="1125"></div>
+  <div class="propios" id="jugar">
+    <article class="pj gr" style="--c:var(--mg)"><img src="juegos/fierros-portada.webp" alt="Dos autos tuneados corriendo de noche por la ciudad, con luces de neón y nitro" width="1280" height="720" fetchpriority="high"><div><h2>Fierros</h2><p>Carreras y tuning. Arrancás con el auto más viejito, lo arreglás, lo mejorás y corrés solo o contra tus amigos.</p><a class="btn" href="juegos/fierros/" aria-label="Jugar a Fierros">Jugar</a></div></article>
+    <article class="pj" style="--c:var(--gold)"><img src="juegos/party-bash.webp" alt="Cuatro personajes tirándose cajas sobre un muelle de madera" width="800" height="500"><div><h2>Party Bash</h2><p>Siete minijuegos de a cuatro: cajazos, autitos, tanques, hielo y más. Solo o con amigos.</p><a class="btn" href="juegos/party-bash/" aria-label="Jugar a Party Bash">Jugar</a></div></article>
+  </div>
+  <p class="nota">Están en prueba y los vamos mejorando. La primera vez bajan entre 13 y 30 MB: mejor con WiFi.</p>
 </div></header>
 
-<section id="inscripcion" aria-labelledby="ins-h"><div class="wrap">
-  <div class="sh"><span class="kw">Inscripción abierta</span><h2 id="ins-h">Torneo de <span class="neo">FIFA</span></h2></div>
-  <div class="torneo">
-    <div class="panel" id="ficha">
-      <h3 id="t-nombre">Torneo de FIFA</h3>
-      <p class="sub" id="t-sub">Competí por una PS5. Se transmite en vivo por ORIGEN TV.</p>
-      <div id="premios">
-        <div class="premio p1"><span>🏆 1° premio</span><b>PS5</b></div>
-        <div class="premio p2"><span>🥈 2° premio</span><b>$100.000</b></div>
-      </div>
-      <div class="insc"><span>Inscripción</span><b id="d-precio">$40.000</b></div>
-      <p class="fecha">📅 <span id="d-fecha">Sábado 12 de diciembre</span></p>
-      <p class="cuenta" id="cuenta" hidden></p>
-      <p class="cupo" id="cupo" hidden></p>
-      <p class="sub" style="margin-top:14px">📍 Cuando te inscribís te mandamos la ubicación por WhatsApp.</p>
-    </div>
-    <div class="panel" id="vista" aria-live="polite">
-      <p class="msg" id="cargando">Cargando el torneo…</p>
-    </div>
-  </div>
-</div></section>
-
 <section id="juegos" aria-labelledby="jg-h"><div class="wrap">
-  <div class="sh"><span class="kw">Categorías</span><h2 id="jg-h">Elegí tu <span class="neo">juego</span></h2><p>Competimos en varios títulos. El de FIFA ya está abierto; los demás los vamos sumando. Seguí el canal para enterarte primero.</p></div>
+  <div class="sh"><h2 id="jg-h">Para <span class="neo">competir</span></h2><p>La liga de Sim Racing ya está en marcha. Los torneos de los demás juegos los vamos sumando: seguí el canal para enterarte primero.</p></div>
   <div class="juegos">
-    <article class="jg on" style="--c:var(--lime)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 20l10 7-4 12H26l-4-12zM32 20V10M42 27l11-3M38 39l7 9M26 39l-7 9M22 27l-11-3"/></svg><span class="est ab">Inscripción abierta</span><h3>FIFA</h3><p>Torneo con PS5 de premio. Sábado 12 de diciembre, transmitido en vivo.</p><a class="btn" href="#inscripcion">Anotarme</a></article>
+    <article class="jg on" style="--c:var(--cy)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="5"/><path d="M10 32h17M37 32h17M32 37v17"/></svg><span class="est rk">Liga en marcha</span><h3>Sim Racing</h3><p>Nuestra liga de carreras <b>Juiced Online Evolution</b>, con ranking de la comunidad.</p><a class="btn sec" href="juiced.html">Ver el ranking</a></article>
     <article class="jg" style="--c:var(--mg)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="3"/><path d="M32 6v14M32 44v14M6 32h14M44 32h14"/></svg><span class="est pr">Próximamente</span><h3>Counter-Strike</h3><p>Equipos y duelos por la gloria de la región. Pronto abrimos fecha.</p></article>
     <article class="jg" style="--c:var(--gold)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 54V26h8v-8h8v8h8v-8h8v8h8v28zM27 54V42a5 5 0 0 1 10 0v12"/></svg><span class="est pr">Próximamente</span><h3>Age of Empires</h3><p>Estrategia, ejércitos y mucho ingenio. Pronto abrimos fecha.</p></article>
-    <article class="jg on" style="--c:var(--cy)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="5"/><path d="M10 32h17M37 32h17M32 37v17"/></svg><span class="est rk">Liga en marcha</span><h3>Sim Racing</h3><p>Nuestra liga de carreras <b>Juiced Online Evolution</b>, con ranking de la comunidad.</p><a class="btn sec" href="juiced.html">Ver el ranking</a></article>
     <article class="jg" style="--c:var(--vio)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12v40M12 32h40"/></svg><span class="est pr">Y muchos más</span><h3>Tu juego</h3><p>¿Qué torneo te gustaría ver? Contanos y lo armamos.</p><a class="btn sec" href="https://wa.me/5493757656783?text=Hola%2C%20quiero%20proponer%20un%20torneo%20para%20ORIGEN%20E-Sports." target="_blank" rel="noopener">Proponer un torneo</a></article>
   </div>
-</div></section>
-
-<section id="jugar" aria-labelledby="pj-h"><div class="wrap">
-  <div class="sh"><span class="kw">En prueba</span><h2 id="pj-h">Jugá <span class="neo">ahora</span></h2><p>Nuestros propios juegos. Se abren en el navegador, en la compu o en el celular acostado, sin instalar nada.</p></div>
-  <div class="propios">
-    <article class="pj" style="--c:var(--mg)"><img src="juegos/fierros.webp" alt="Cuatro autos tuneados con luces de neón en una ciudad de noche" width="800" height="500" loading="lazy"><div><h3>Fierros</h3><p>Carreras de autos tuneados. Empezás con el más viejito, lo mejorás y corrés solo o con amigos.</p><a class="btn" href="juegos/fierros/" aria-label="Jugar a Fierros">Jugar</a></div></article>
-    <article class="pj" style="--c:var(--gold)"><img src="juegos/party-bash.webp" alt="Cuatro personajes tirándose cajas sobre un muelle de madera" width="800" height="500" loading="lazy"><div><h3>Party Bash</h3><p>Siete minijuegos para jugar de a cuatro: cajazos, autitos, tanques, hielo y más. Solo o con amigos.</p><a class="btn" href="juegos/party-bash/" aria-label="Jugar a Party Bash">Jugar</a></div></article>
-  </div>
-  <p class="nota">La primera vez bajan entre 13 y 30 MB: mejor con WiFi.</p>
-</div></section>
-
-<section aria-labelledby="co-h"><div class="wrap">
-  <div class="sh"><span class="kw">Así se participa</span><h2 id="co-h">Tres <span class="neo">pasos</span></h2></div>
-  <ol class="pasos"><li>Completá tus datos y tu usuario de juego en la inscripción.</li><li>Pagá con Mercado Pago: tarjeta, dinero en cuenta u otros medios.</li><li>Volvés a esta página y ves tu confirmación. Te escribimos con la ubicación y los detalles.</li></ol>
 </div></section>
 
 <section aria-labelledby="cm-h"><div class="wrap"><div class="com">
   <h2 id="cm-h">Sumate a la <span class="neo">comunidad</span></h2>
   <p>Enterate de cada torneo, desafío y premio. Todo se transmite en vivo por ORIGEN TV.</p>
   <div class="acts"><a class="btn" href="https://whatsapp.com/channel/0029VbEW8OX6xCSVVDacLg2s" target="_blank" rel="noopener">Canal de WhatsApp</a><a class="btn sec" href="https://www.youtube.com/@Agencia-Origen-Tv" target="_blank" rel="noopener">▶ Ver en YouTube</a></div>
-  <p class="soporte">¿Dudas con tu inscripción o tu pago? Escribinos al <a href="https://wa.me/5493757656783?text=Hola%2C%20tengo%20una%20consulta%20sobre%20el%20torneo%20de%20ORIGEN%20E-Sports." target="_blank" rel="noopener">375 765-6783</a>.</p>
+  <p class="soporte">¿Dudas o ideas? Escribinos al <a href="https://wa.me/5493757656783?text=Hola%2C%20tengo%20una%20consulta%20sobre%20ORIGEN%20E-Sports." target="_blank" rel="noopener">375 765-6783</a>.</p>
 </div></div></section>
 </main>
 <footer><div class="wrap foot">
@@ -220,90 +136,5 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
 </div></footer>
 <a class="wa" href="https://wa.me/5493757656783?text=Hola%2C%20quiero%20consultar%20por%20ORIGEN%20E-Sports." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.900 1.200 2.200 1.300.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.7-.1 1.300z"/></svg></a>
 
-<script>
-(function(){
-var FN='https://cvxmmrfuwjefdovoakqw.supabase.co/functions/v1/esports', CANAL='https://whatsapp.com/channel/0029VbEW8OX6xCSVVDacLg2s';
-var $=function(id){return document.getElementById(id);}, vista=$('vista'), UUID=/^[0-9a-f-]{36}$/i;
-var peso=function(n){return '$'+Number(n).toLocaleString('es-AR');};
-function el(t,a,k){var e=document.createElement(t);for(var i in (a||{})){if(i==='text')e.textContent=a[i];else e.setAttribute(i,a[i]);}(k||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
-function api(accion,body){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({accion:accion},body||{}))}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'No pudimos completar la acción.');return j;});});}
-function fechaLarga(f){if(!f)return '';var d=new Date(f+'T12:00:00');var s=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1);}
-function limpiar(){while(vista.firstChild)vista.removeChild(vista.firstChild);}
-function mensaje(t,err){return el('p',{class:'msg'+(err?' err':''),role:err?'alert':'status',text:t});}
-function botonCanal(){return el('a',{class:'btn',href:CANAL,target:'_blank',rel:'noopener',text:'Sumate al canal'});}
-
-function formulario(t){
-  var f=el('form',{class:'form',novalidate:'',id:'f','aria-label':'Inscripción al torneo'});
-  function campo(id,lab,tipo,attrs,full){var i=el('input',Object.assign({id:id,name:id,type:tipo,required:''},attrs||{}));return el('label',{'for':id,class:full?'full':''},[document.createTextNode(lab),i]);}
-  f.appendChild(campo('nombre','Nombre y apellido *','text',{autocomplete:'name',maxlength:'80'},true));
-  f.appendChild(campo('gamertag','Usuario de juego (PSN / EA ID) *','text',{maxlength:'40',autocomplete:'off'}));
-  f.appendChild(campo('whatsapp','WhatsApp * (con código de área)','tel',{inputmode:'numeric',autocomplete:'tel',maxlength:'20',placeholder:'3757 123456'}));
-  var em=campo('email','Email (opcional, para tu comprobante)','email',{autocomplete:'email',maxlength:'120'},true);em.querySelector('input').removeAttribute('required');f.appendChild(em);
-  f.appendChild(el('label',{class:'chk full'},[el('input',{type:'checkbox',id:'acepta',name:'acepta',required:''}),el('span',{},[document.createTextNode('Acepto participar en el torneo y que ORIGEN use mis datos solo para organizarlo y contactarme. La ubicación y los detalles me los envían por WhatsApp.')])]));
-  var err=el('p',{class:'msg err full',id:'err',role:'alert',hidden:''});f.appendChild(err);
-  var b=el('button',{class:'btn full',type:'submit',text:'Pagar inscripción · '+peso(t.precio)});f.appendChild(b);
-  f.appendChild(el('p',{class:'msg full',text:'Pagás de forma segura con Mercado Pago. Al terminar volvés a esta página y ves tu confirmación.'}));
-  f.addEventListener('submit',function(e){
-    e.preventDefault();err.hidden=true;
-    var bad=null;[].forEach.call(f.querySelectorAll('input[required]'),function(i){var ok=i.type==='checkbox'?i.checked:i.value.trim().length>0;i.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=i;});
-    var wa=f.whatsapp.value.replace(/\D/g,'');
-    if(!bad&&(wa.length<8||wa.length>15)){f.whatsapp.setAttribute('aria-invalid','true');bad=f.whatsapp;}
-    if(bad){err.textContent='Revisá los campos marcados.';err.hidden=false;bad.focus();return;}
-    b.disabled=true;b.textContent='Abriendo Mercado Pago…';
-    api('inscribir',{torneo:t.id,nombre:f.nombre.value,gamertag:f.gamertag.value,whatsapp:wa,email:f.email.value,acepta:true}).then(function(r){
-      try{localStorage.setItem('es_ult',JSON.stringify({t:r.token,ts:Date.now()}));}catch(x){}
-      location.href=r.url;
-    }).catch(function(x){err.textContent=x.message;err.hidden=false;b.disabled=false;b.textContent='Pagar inscripción · '+peso(t.precio);});
-  });
-  return f;
-}
-
-// Premios: el texto de la base viene como "1° premio: PS5 · 2° premio: $100.000"
-function pintarPremios(txt){
-  if(!txt)return;var cont=$('premios'),clases=['p1','p2','p3'],iconos=['🏆','🥈','🥉'],partes=txt.split('·').map(function(s){return s.trim();}).filter(Boolean).slice(0,3);
-  if(!partes.length)return;while(cont.firstChild)cont.removeChild(cont.firstChild);
-  partes.forEach(function(p,i){var k=p.indexOf(':'),lab=k>0?p.slice(0,k):'Premio',val=k>0?p.slice(k+1).trim():p;cont.appendChild(el('div',{class:'premio '+clases[i]},[el('span',{text:iconos[i]+' '+lab}),el('b',{text:val})]));});
-}
-function cuentaAtras(f){
-  var c=$('cuenta');if(!f)return;var hoy=new Date();hoy.setHours(0,0,0,0);var d=Math.round((new Date(f+'T12:00:00')-hoy)/86400000);
-  if(d<0)return;c.hidden=false;c.textContent=d===0?'¡Es hoy!':d===1?'¡Es mañana!':'Faltan '+d+' días';
-}
-function mostrarTorneos(ts){
-  limpiar();
-  var t=ts[0];
-  if(!t){vista.appendChild(el('div',{class:'sin'},[el('h3',{text:'Próximo torneo'}),el('p',{text:'Por ahora no hay torneos abiertos para inscribirse. Sumate al canal de WhatsApp y te avisamos del próximo.'}),botonCanal()]));return;}
-  $('t-nombre').textContent=t.nombre;$('d-precio').textContent=peso(t.precio);$('c-precio').textContent=peso(t.precio);
-  if(t.fecha){$('d-fecha').textContent=fechaLarga(t.fecha);$('c-fecha').textContent=fechaLarga(t.fecha).replace(/^(\S+),?\s/,function(m,a){return a.slice(0,3)+' ';});cuentaAtras(t.fecha);}
-  pintarPremios(t.premios);
-  if(t.disponibles!==null){var c=$('cupo');c.hidden=false;c.textContent=t.disponibles>0?('Quedan '+t.disponibles+' lugares'):'Cupos completos';}
-  if(t.disponibles===0){vista.appendChild(el('div',{class:'sin'},[el('h3',{text:'Cupos completos'}),el('p',{text:'Se completaron los lugares de este torneo. Sumate al canal de WhatsApp y te avisamos del próximo.'}),botonCanal()]));return;}
-  vista.appendChild(el('h3',{text:'Asegurá tu lugar'}));
-  vista.appendChild(formulario(t));
-}
-
-function confirmacion(r){
-  limpiar();
-  $('ir').hidden=true;
-  if(r.estado==='pagado'){
-    try{localStorage.removeItem('es_ult');}catch(x){}
-    vista.appendChild(el('div',{class:'estado',tabindex:'-1',id:'ok'},[
-      el('h3',{text:'¡Listo, '+r.nombre.split(' ')[0]+', estás inscripto!'}),
-      el('p',{text:r.torneo.nombre+(r.torneo.fecha?' · '+fechaLarga(r.torneo.fecha):'')+'. Te escribimos por WhatsApp con la ubicación y los detalles. Mientras tanto, sumate al canal para enterarte de todo.'}),
-      el('div',{class:'acts'},[botonCanal(),el('a',{class:'btn sec',href:'https://wa.me/5493757656783?text='+encodeURIComponent('Hola, me inscribí al torneo de ORIGEN E-Sports.'),target:'_blank',rel:'noopener',text:'Escribirnos'})])]));
-    $('ok').focus();return;
-  }
-  vista.appendChild(el('div',{class:'estado'},[el('h3',{text:'Estamos confirmando tu pago'}),el('p',{text:'Mercado Pago todavía no nos avisó del pago. Esta página se actualiza sola; si ya pagaste, puede demorar un momento. Si no se confirma, escribinos con tu comprobante.'}),el('a',{class:'btn sec',href:'https://wa.me/5493757656783?text='+encodeURIComponent('Hola, pagué mi inscripción al torneo y no se confirma.'),target:'_blank',rel:'noopener',text:'Escribirnos por WhatsApp'})]));
-}
-function esperar(t,pid,n){
-  api('estado',{t:t,payment_id:pid||''}).then(function(r){confirmacion(r);if(r.estado!=='pagado'&&n<20)setTimeout(function(){esperar(t,pid,n+1);},4000);})
-  .catch(function(){limpiar();vista.appendChild(mensaje('No pudimos verificar tu inscripción. Escribinos por WhatsApp al 375 765-6783.',true));});
-}
-var q=new URLSearchParams(location.search),tk=q.get('t'),pid=(q.get('payment_id')||q.get('collection_id')||'').replace(/\D/g,'');
-if(!tk){try{var u=JSON.parse(localStorage.getItem('es_ult')||'null');if(u&&UUID.test(u.t)&&Date.now()-u.ts<30*60000)tk=u.t;}catch(x){}}
-if(tk&&UUID.test(tk)){ $('inscripcion').scrollIntoView(); esperar(tk,pid,0); }
-else fetch(FN+'?accion=torneos').then(function(r){if(!r.ok)throw 0;return r.json();}).then(mostrarTorneos)
-  .catch(function(){limpiar();vista.appendChild(mensaje('No pudimos cargar el torneo. Probá de nuevo en un momento o escribinos por WhatsApp.',true));});
-})();
-</script>
 </body>
 </html>
