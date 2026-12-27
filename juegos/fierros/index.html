@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fierros · ORIGEN E-Sports</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../logo-tv-s.webp" type="image/webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#0d0e12;color:#fff;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;font:17px/1.4 "Saira","Segoe UI",Roboto,system-ui,sans-serif}
+canvas{display:block;position:fixed;inset:0;outline:none;touch-action:none}
+#carga,#girar,#permiso{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;background:#0d0e12;z-index:2}
+#girar{display:none;z-index:3}#permiso{z-index:4;background:#0d0e12ee}#no{background:#2a2e37;color:#fff}
+h1{margin:0;font-size:clamp(44px,12vw,84px);line-height:1;font-weight:800;font-stretch:condensed}
+p{margin:0;max-width:34ch;color:#b9bfc9}
+progress{appearance:none;width:min(320px,72vw);height:10px;border:0;border-radius:5px;overflow:hidden;background:#2a2e37}
+progress::-webkit-progress-bar{background:#2a2e37}progress::-webkit-progress-value{background:#ff5a1f}progress::-moz-progress-bar{background:#ff5a1f}
+button{font:inherit;font-weight:700;font-size:22px;min-height:60px;padding:0 40px;border:0;border-radius:10px;background:#ff5a1f;color:#1a0d06;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (orientation:portrait) and (pointer:coarse){#girar.listo{display:grid}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Fierros, juego de carreras"></canvas>
+<main id="carga"><h1>FIERROS</h1><progress id="barra" max="1" value="0" aria-label="Carga del juego"></progress><p id="nota" role="status">Bajando el juego. La primera vez tarda más.</p><button id="jugar" hidden>Jugar</button></main>
+<div id="girar"><h1>Girá el teléfono</h1><p>Se juega en horizontal.</p></div>
+<div id="permiso" role="dialog" aria-modal="true" aria-labelledby="pt" hidden><h1 id="pt">Inclinar</h1><p id="pn" role="status"></p><button id="si">Activar</button><button id="no">Volver</button></div>
+<script src="index.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), nota = $('nota'), barra = $('barra'), jugar = $('jugar');
+const falla = e => { barra.hidden = true; jugar.hidden = true; $('carga').hidden = false; nota.textContent = 'No se pudo abrir el juego: ' + (e?.message || e) + '. Probá recargar o usar Chrome actualizado.'; };
+// Inclinación: el juego lee giro.valor (radianes, + = derecha) y pide el sensor con giro.pedir()
+const guarda = v => { try { if (v === undefined) return localStorage.getItem('inclinar') === '1'; v ? localStorage.setItem('inclinar', '1') : localStorage.removeItem('inclinar'); } catch {} return false; };
+const giro = window.giro = {valor: 0, vivo: false, estado: '', volvio: guarda(), pc: !matchMedia('(any-pointer:coarse)').matches, online: !/claude/.test(location.hostname)}; guarda(false);
+let oyendo = false;
+const oir = () => { if (oyendo) return; oyendo = true; addEventListener('deviceorientation', e => {
+  if (e.beta === null || e.gamma === null) return;
+  const r = Math.PI / 180, b = e.beta * r, g = e.gamma * r, t = (screen.orientation?.angle ?? window.orientation ?? 0) * r;
+  const x = -Math.cos(b) * Math.sin(g), y = Math.sin(b); // la vertical, vista desde el teléfono
+  giro.valor = Math.asin(Math.max(-1, Math.min(1, y * Math.sin(t) - x * Math.cos(t)))); giro.vivo = true;
+}); };
+const pideIOS = async () => { const f = window.DeviceOrientationEvent?.requestPermission; if (f && await f.call(DeviceOrientationEvent) !== 'granted') throw 0; };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const probar = async () => { await pideIOS(); oir(); for (let i = 0; i < 15 && !giro.vivo; i++) await espera(100); return giro.vivo; };
+const cierra = ok => { $('permiso').hidden = true; giro.estado = ok ? 'ok' : 'no'; $('canvas').focus(); };
+giro.pedir = () => {
+  if (giro.vivo) { giro.estado = 'ok'; return; }
+  giro.estado = 'espera'; $('pn').textContent = 'El juego necesita leer cómo movés el celular. Si pide permiso, tocá Permitir.'; $('si').hidden = false; $('si').disabled = false; $('permiso').hidden = false; $('si').focus();
+};
+$('no').onclick = () => { guarda(false); cierra(false); };
+$('si').onclick = async () => {
+  $('si').disabled = true; guarda(true); let ok = false;
+  try { ok = await probar(); } catch {}
+  if (!ok) try { // el visor de Claude da el permiso aparte y, al aceptar, recarga la página
+    const p = await Promise.race([window.claude?.use?.('permissions'), espera(4000)]);
+    if (p) { await p.request(['motion']); ok = await probar(); }
+  } catch {}
+  if (ok) { guarda(false); try { localStorage.setItem('sensor', '1'); } catch {} return cierra(true); }
+  guarda(false); $('si').hidden = true; $('pn').textContent = 'Acá no se puede leer el movimiento. Dentro de la app de Claude está bloqueado: abrí el enlace en Chrome o Safari, o usá los botones.'; $('no').focus();
+};
+const motor = new Engine({...{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21196304,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, onProgress: (a, t) => { if (t) barra.value = Math.min(1, a / t); }}), faltan = Engine.getMissingFeatures({threads: false});
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+// El motor viaja comprimido y se abre al llegar
+const traer = window.fetch.bind(window);
+window.fetch = (u, ...a) => String(u?.url || u).endsWith('index.wasm') ? traer('index.wasm.gz').then(r => { if (!r.ok) throw new Error('no bajó el motor (' + r.status + ')'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), {headers: {'Content-Type': 'application/wasm'}}); }) : traer(u, ...a);
+const datos = async () => { const r = await traer('juego.pck'); if (!r.ok) throw new Error('no bajó el juego (' + r.status + ')'); return r.arrayBuffer(); };
+if (faltan.length) falla(new Error('falta ' + faltan.join(', ')));
+else Promise.all([motor.init('index'), datos().then(b => motor.preloadFile(b, 'index.pck'))]).then(() => {
+  barra.hidden = true; jugar.hidden = false; nota.textContent = 'En el celular: horizontal. En la computadora: flechas o WASD.'; jugar.focus();
+}).catch(falla);
+jugar.onclick = async () => {
+  let usa = giro.volvio; try { usa ||= localStorage.getItem('sensor') === '1'; } catch {}
+  if (usa || !window.DeviceOrientationEvent?.requestPermission) pideIOS().then(oir, () => {}); // en iPhone, sólo si ya eligió Inclinar
+  jugar.hidden = true; nota.textContent = 'Arrancando…';
+  if (matchMedia('(pointer:coarse)').matches) { try { await document.documentElement.requestFullscreen({navigationUI: 'hide'}); await screen.orientation.lock('landscape'); } catch {} }
+  $('girar').classList.add('listo');
+  await new Promise(r => setTimeout(r, 60));
+  motor.start({args: ['--main-pack', 'index.pck'], canvas: $('canvas')}).then(() => { $('carga').hidden = true; $('canvas').focus(); }).catch(falla);
+};
+}
+</script>
+</body>
+</html>
+

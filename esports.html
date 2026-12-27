@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ORIGEN · esports.html · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
+<!-- ORIGEN · esports.html · v2.2 · 2026-12-27 · sección con los juegos propios para jugar en el navegador (juegos/) · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
 <html lang="es">
 <head>
 <!-- Google Tag Manager -->
@@ -110,6 +110,12 @@ section{padding:72px 0;scroll-margin-top:70px}
 .est.rk{background:var(--cy);color:#101018}
 .jg .btn{align-self:flex-start;padding:11px 22px;font-size:17px;margin-top:6px}
 /* PASOS */
+.propios{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.pj{border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column}
+.pj img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.pj div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pj h3{font-size:38px}.pj p{color:var(--mut);font-size:16px;flex:1}.pj .btn{align-self:flex-start;margin-top:6px}
+.nota{color:var(--mut);font-size:15px;margin-top:18px}
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:p}
 .pasos li{counter-increment:p;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:24px;font-size:17px}
 .pasos li::before{content:counter(p);display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:54px;line-height:1;color:var(--mg);text-shadow:0 0 18px rgba(255,47,208,.6);margin-bottom:8px}
@@ -136,7 +142,7 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
 <a href="#main" class="skip">Saltar al contenido</a>
 <nav class="nav" aria-label="Principal">
   <a href="tv.html" aria-label="ORIGEN TV"><img src="logo-tv-s.webp" alt="ORIGEN TV" width="200" height="156"></a>
-  <div class="links"><a href="#juegos">Juegos</a><a href="tv.html">ORIGEN TV</a><a class="btn" href="#inscripcion">Anotarme</a></div>
+  <div class="links"><a href="#jugar">Jugar</a><a href="#juegos">Torneos</a><a href="tv.html">ORIGEN TV</a><a class="btn" href="#inscripcion">Anotarme</a></div>
 </nav>
 <main id="main">
 <header class="hero"><div class="wrap">
@@ -185,6 +191,15 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
     <article class="jg on" style="--c:var(--cy)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="5"/><path d="M10 32h17M37 32h17M32 37v17"/></svg><span class="est rk">Liga en marcha</span><h3>Sim Racing</h3><p>Nuestra liga de carreras <b>Juiced Online Evolution</b>, con ranking de la comunidad.</p><a class="btn sec" href="juiced.html">Ver el ranking</a></article>
     <article class="jg" style="--c:var(--vio)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12v40M12 32h40"/></svg><span class="est pr">Y muchos más</span><h3>Tu juego</h3><p>¿Qué torneo te gustaría ver? Contanos y lo armamos.</p><a class="btn sec" href="https://wa.me/5493757656783?text=Hola%2C%20quiero%20proponer%20un%20torneo%20para%20ORIGEN%20E-Sports." target="_blank" rel="noopener">Proponer un torneo</a></article>
   </div>
+</div></section>
+
+<section id="jugar" aria-labelledby="pj-h"><div class="wrap">
+  <div class="sh"><span class="kw">En prueba</span><h2 id="pj-h">Jugá <span class="neo">ahora</span></h2><p>Nuestros propios juegos. Se abren en el navegador, en la compu o en el celular acostado, sin instalar nada.</p></div>
+  <div class="propios">
+    <article class="pj" style="--c:var(--mg)"><img src="juegos/fierros.webp" alt="Cuatro autos tuneados con luces de neón en una ciudad de noche" width="800" height="500" loading="lazy"><div><h3>Fierros</h3><p>Carreras de autos tuneados. Empezás con el más viejito, lo mejorás y corrés solo o con amigos.</p><a class="btn" href="juegos/fierros/" aria-label="Jugar a Fierros">Jugar</a></div></article>
+    <article class="pj" style="--c:var(--gold)"><img src="juegos/party-bash.webp" alt="Cuatro personajes tirándose cajas sobre un muelle de madera" width="800" height="500" loading="lazy"><div><h3>Party Bash</h3><p>Siete minijuegos para jugar de a cuatro: cajazos, autitos, tanques, hielo y más. Solo o con amigos.</p><a class="btn" href="juegos/party-bash/" aria-label="Jugar a Party Bash">Jugar</a></div></article>
+  </div>
+  <p class="nota">La primera vez bajan entre 13 y 30 MB: mejor con WiFi.</p>
 </div></section>
 
 <section aria-labelledby="co-h"><div class="wrap">
