@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ORIGEN · esports.html · v3.0 · 2026-12-27 · portada con los juegos propios; se saca el torneo de FIFA, que ya pasó (inscripción y pago) · v2.2 · 2026-12-27 · sección con los juegos propios para jugar en el navegador (juegos/) · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
+<!-- ORIGEN · esports.html · v3.1 · 2026-12-28 · se suma Triple Frontera · v3.0 · 2026-12-27 · portada con los juegos propios; se saca el torneo de FIFA, que ya pasó (inscripción y pago) · v2.2 · 2026-12-27 · sección con los juegos propios para jugar en el navegador (juegos/) · v2.1 · 2026-11-26 · botón flotante de WhatsApp · v2.0 · 2026-11-26 · diseño gaming con los colores del flyer, todos los juegos y el torneo de FIFA con inscripción · v1.0 · 2026-11-26 · inscripción a torneos con pago por Mercado Pago -->
 <html lang="es">
 <head>
 <!-- Google Tag Manager -->
@@ -9,9 +9,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORIGEN E-Sports · Juegos online hechos en Iguazú</title>
 <link rel="canonical" href="https://agencia-origen.online/esports.html">
-<meta name="description" content="Jugá gratis a Fierros (carreras y tuning) y Party Bash (minijuegos de a cuatro) en el navegador. Juegos hechos en Puerto Iguazú por ORIGEN, más la liga de Sim Racing.">
+<meta name="description" content="Jugá gratis a Fierros (carreras y tuning), Party Bash (minijuegos de a cuatro) y Triple Frontera (mundo abierto online) en el navegador. Juegos hechos en Puerto Iguazú por ORIGEN, más la liga de Sim Racing.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="ORIGEN">
-<meta property="og:title" content="ORIGEN E-Sports · Jugá a Fierros y Party Bash"><meta property="og:description" content="Nuestros juegos, gratis y sin instalar nada. En la compu o en el celular, solo o con amigos.">
+<meta property="og:title" content="ORIGEN E-Sports · Jugá a Fierros, Party Bash y Triple Frontera"><meta property="og:description" content="Nuestros juegos, gratis y sin instalar nada. En la compu o en el celular, solo o con amigos.">
 <meta property="og:url" content="https://agencia-origen.online/esports.html"><meta property="og:image" content="https://agencia-origen.online/og-esports-juegos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-tv-s.webp" type="image/webp">
@@ -69,9 +69,9 @@ section{padding:72px 0;scroll-margin-top:70px}
 .est.pr{border:2px solid var(--line);color:var(--mut)}
 .est.rk{background:var(--cy);color:#101018}
 .jg .btn{align-self:flex-start;padding:11px 22px;font-size:17px;margin-top:6px}
-.propios{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;scroll-margin-top:90px}
+.propios{display:grid;grid-template-columns:1fr 1fr;gap:22px;scroll-margin-top:90px}
 .pj{border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column}
-.pj img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}@media(min-width:901px){.pj:not(.gr) img{flex:1 1 0;min-height:0;aspect-ratio:auto}.pj:not(.gr) div{flex:none}}
+.pj img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}@media(min-width:901px){.pj.gr{grid-column:1/-1;flex-direction:row}.pj.gr img{width:62%}.pj.gr div{justify-content:center}.pj.gr p{flex:none;font-size:18px}}
 .pj div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pj h2{font-size:42px}.pj.gr h2{font-size:clamp(44px,5vw,64px)}.pj.gr img{aspect-ratio:16/9}.pj p{color:var(--mut);font-size:16px;flex:1}.pj .btn{align-self:flex-start;margin-top:6px}
 .nota{color:var(--mut);font-size:15px;margin-top:18px}
@@ -109,6 +109,7 @@ footer{padding:44px 0;border-top:1px solid var(--line)}
   <div class="propios" id="jugar">
     <article class="pj gr" style="--c:var(--mg)"><img src="juegos/fierros-portada.webp" alt="Dos autos tuneados corriendo de noche por la ciudad, con luces de neón y nitro" width="1280" height="720" fetchpriority="high"><div><h2>Fierros</h2><p>Carreras y tuning. Arrancás con el auto más viejito, lo arreglás, lo mejorás y corrés solo o contra tus amigos.</p><a class="btn" href="juegos/fierros/" aria-label="Jugar a Fierros">Jugar</a></div></article>
     <article class="pj" style="--c:var(--gold)"><img src="juegos/party-bash.webp" alt="Cuatro personajes tirándose cajas sobre un muelle de madera" width="800" height="500"><div><h2>Party Bash</h2><p>Siete minijuegos de a cuatro: cajazos, autitos, tanques, hielo y más. Solo o con amigos.</p><a class="btn" href="juegos/party-bash/" aria-label="Jugar a Party Bash">Jugar</a></div></article>
+    <article class="pj" style="--c:var(--cy)"><img src="juegos/triple-frontera.webp" alt="Un hombre de traje con anteojos negros parado frente a un auto deportivo rojo en una avenida de Iguazú" width="800" height="500" loading="lazy"><div><h2>Triple Frontera</h2><p>Mundo abierto online entre Iguazú, Foz y Ciudad del Este: trabajá, comprá, vendé, corré y ponete tu negocio.</p><a class="btn" href="juegos/triple-frontera/" aria-label="Jugar a Triple Frontera">Jugar</a></div></article>
   </div>
   <p class="nota">Están en prueba y los vamos mejorando. La primera vez bajan entre 13 y 30 MB: mejor con WiFi.</p>
 </div></header>
