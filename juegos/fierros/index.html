@@ -35,6 +35,8 @@ const falla = e => { barra.hidden = true; jugar.hidden = true; $('carga').hidden
 const guarda = v => { try { if (v === undefined) return localStorage.getItem('inclinar') === '1'; v ? localStorage.setItem('inclinar', '1') : localStorage.removeItem('inclinar'); } catch {} return false; };
 const giro = window.giro = {valor: 0, vivo: false, estado: '', volvio: guarda(), pc: !matchMedia('(any-pointer:coarse)').matches, online: !/claude/.test(location.hostname), sala: new URLSearchParams(location.search).get('sala')?.match(/^\d{5}$/)?.[0] || '',
   compartir: u => { if (!navigator.share || giro.pc) return false; navigator.share({title: 'Fierros', text: 'Te espero en la sala para correr', url: u}).catch(() => {}); return true; }}; guarda(false);
+giro.hz = 60; // velocidad real de la pantalla, medida mientras baja el juego
+{ const d = []; let a = 0; const m = t => { if (a) d.push(t - a); a = t; if (d.length < 40) requestAnimationFrame(m); else giro.hz = Math.round(1000 / d.sort((x, y) => x - y)[16]) }; requestAnimationFrame(m); }
 let oyendo = false;
 const oir = () => { if (oyendo) return; oyendo = true; addEventListener('deviceorientation', e => {
   if (e.beta === null || e.gamma === null) return;
@@ -61,7 +63,7 @@ $('si').onclick = async () => {
   if (ok) { guarda(false); try { localStorage.setItem('sensor', '1'); } catch {} return cierra(true); }
   guarda(false); $('si').hidden = true; $('pn').textContent = 'Acá no se puede leer el movimiento. Dentro de la app de Claude está bloqueado: abrí el enlace en Chrome o Safari, o usá los botones.'; $('no').focus();
 };
-const motor = new Engine({...{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":60373412,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, onProgress: (a, t) => { if (t) barra.value = Math.min(1, a / t); }}), faltan = Engine.getMissingFeatures({threads: false});
+const motor = new Engine({...{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":45757576,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, onProgress: (a, t) => { if (t) barra.value = Math.min(1, a / t); }}), faltan = Engine.getMissingFeatures({threads: false});
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
 // El motor viaja comprimido y se abre al llegar
