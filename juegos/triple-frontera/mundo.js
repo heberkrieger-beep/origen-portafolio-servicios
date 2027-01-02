@@ -50,9 +50,11 @@ for (const m of MUELLES) {
 const VX = -1400, VZ = -2400, VW = 100, VEREDA = [], ALTO_V = .13;
 const ponVereda = (x, z) => { const i = Math.floor((x - VX) * 2), j = Math.floor((z - VZ) * 2); (VEREDA[(j >> 6) * VW + (i >> 6)] ??= new Uint8Array(4096))[(j & 63) * 64 + (i & 63)] = 1; };
 const enVereda = (x, z) => { const i = Math.floor((x - VX) * 2), j = Math.floor((z - VZ) * 2), t = VEREDA[(j >> 6) * VW + (i >> 6)]; if (t) return t[(j & 63) * 64 + (i & 63)] === 1; const d = dCalle(x, z); return d > 6.2 && d < 9 && !trozoDe(x, z)?.hecho; };
+let SOBRE = null; /* techo o muro al que te subiste */
 function suelo(x, z, y = 99) {
   let h = terreno(x, z); if (enVereda(x, z)) h += ALTO_V;
   for (const p of PLAT) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1 && y > p.y - 1.4 && p.y > h) h = p.y;
+  if (SOBRE && y < 90 && SOBRE.h > h && y > SOBRE.h - .6) { const a = x - SOBRE.cx, b = z - SOBRE.cz; if (Math.abs(a * SOBRE.c - b * SOBRE.s) < SOBRE.hw && Math.abs(a * SOBRE.s + b * SOBRE.c) < SOBRE.hd) h = SOBRE.h; }
   return h;
 }
 /* ---------- calles (grafo) ---------- */
@@ -101,7 +103,7 @@ function* cerca(x, z, r) { for (let i = Math.floor((x - r) / CEL); i <= Math.flo
 function chocar(o, r) {
   let g = 0;
   for (const c of cerca(o.x, o.z, r)) {
-    if ((o.y || 0) > c.h || (o.y || 0) + 1.5 < c.y) continue;
+    if ((o.y || 0) >= c.h - .06 || (o.y || 0) + 1.5 < c.y) continue;
     const ax = o.x - c.cx, az_ = o.z - c.cz, lx = ax * c.c - az_ * c.s, lz = ax * c.s + az_ * c.c, px = lim(lx, -c.hw, c.hw), pz = lim(lz, -c.hd, c.hd); let dx = lx - px, dz = lz - pz, d = Math.hypot(dx, dz);
     if (d >= r) continue; let nx, nz;
     if (d < 1e-4) { const a = [lx + c.hw, c.hw - lx, lz + c.hd, c.hd - lz], k = a.indexOf(Math.min(...a)); nx = k === 0 ? -c.hw - r : k === 1 ? c.hw + r : lx; nz = k === 2 ? -c.hd - r : k === 3 ? c.hd + r : lz; g = r; }
@@ -159,9 +161,9 @@ function texturas() {
   TX.vereda = lienzo(256, 256, (g, w, h) => { g.fillStyle = '#c4beb4'; g.fillRect(0, 0, w, h); mota(g, w, h, 3500, ['#8b857c', '#e6e0d6', '#a35f42']); manchas(g, w, h, 8, 'rgba(150,75,45,.3)', 60); g.strokeStyle = 'rgba(80,74,68,.55)'; g.lineWidth = 2; for (let i = 0; i < 8; i++) { g.strokeRect(0, i * 32, w, 32); g.strokeRect(i * 32, 0, 32, h); } });
   TX.suelo = lienzo(512, 512, (g, w, h) => { g.fillStyle = '#c9c9c9'; g.fillRect(0, 0, w, h); mota(g, w, h, 16000, ['#6c6c6c', '#fff', '#8e8e8e', '#dedede'], 3); manchas(g, w, h, 26, 'rgba(90,90,90,.25)', 70); });
   /* fachadas: 4×4 módulos por imagen; la segunda imagen es qué ventanas quedan prendidas de noche */
-  const fach = (base, vent) => {
+  const fach = (base, vent, fina) => {
     const luz = []; for (let i = 0; i < 16; i++) luz.push(az() < .42);
-    const N_ = MOVIL ? 512 : 1024, a = [lienzo(N_, N_, (g, w, h) => { g.scale(N_ / 512, N_ / 512); w = h = 512; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); mota(g, w, h, 9000, ['#d8d8d8', '#eee', '#dedede'], .8); base(g, w, h); for (let i = 0; i < 16; i++) vent(g, (i % 4) * 128, (i >> 2) * 128, 0, i); for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(70,55,45,${.05 + az() * .08})`; g.fillRect(az() * w, az() * h, 3 + az() * 8, 60 + az() * 160); } }),
+    const N_ = MOVIL && !fina ? 512 : 1024, a = [lienzo(N_, N_, (g, w, h) => { g.scale(N_ / 512, N_ / 512); w = h = 512; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); mota(g, w, h, 9000, ['#d8d8d8', '#eee', '#dedede'], .8); base(g, w, h); for (let i = 0; i < 16; i++) vent(g, (i % 4) * 128, (i >> 2) * 128, 0, i); for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(70,55,45,${.05 + az() * .08})`; g.fillRect(az() * w, az() * h, 3 + az() * 8, 60 + az() * 160); } }),
     lienzo(512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let i = 0; i < 16; i++) if (luz[i]) vent(g, (i % 4) * 128, (i >> 2) * 128, 1, i); })]; a.push(relieve(a[0].image)); return a;
   };
   /* relieve: se deduce del dibujo; lo oscuro y azulado es vidrio y brilla */
@@ -178,8 +180,8 @@ function texturas() {
   });
   TX.local = fach((g, w, h) => { }, (g, x, y, l, i) => {
     if (i % 4 === 3) { if (!l) { g.fillStyle = '#8d9195'; g.fillRect(x + 8, y + 24, 112, 104); for (let k = 0; k < 17; k++) { g.fillStyle = k % 2 ? '#777b80' : '#a3a7ab'; g.fillRect(x + 8, y + 24 + k * 6, 112, 3); } g.fillStyle = 'rgba(60,50,42,.35)'; g.fillRect(x + 8, y + 112, 112, 16); g.fillStyle = '#5c6064'; g.fillRect(x + 54, y + 118, 20, 5); } }
-    else { vidrio(g, x + 8, y + 26, 70, 84, l); vidrio(g, x + 84, y + 26, 36, 100, l); if (!l) for (let k = 0; k < 14; k++) { g.fillStyle = `hsl(${az() * 360},${20 + az() * 30}%,${38 + az() * 30}%)`; g.globalAlpha = .6; const hh = 5 + az() * 9; g.fillRect(x + 12 + (k % 7) * 9, y + 86 + (k / 7 | 0) * 17 - hh, 4 + az() * 5, hh); } g.globalAlpha = 1; }
-  });
+    else { vidrio(g, x + 8, y + 26, 70, 84, l); vidrio(g, x + 84, y + 26, 36, 100, l); if (!l) { /* adentro del local: luz cálida, estantes y mercadería */ const q = g.createLinearGradient(0, y + 26, 0, y + 110); q.addColorStop(0, 'rgba(255,226,170,.08)'); q.addColorStop(.4, 'rgba(255,214,150,.4)'); q.addColorStop(1, 'rgba(150,108,68,.35)'); g.fillStyle = q; g.fillRect(x + 8, y + 26, 70, 84); for (let f = 0; f < 3; f++) { const Y = y + 68 + f * 19; g.fillStyle = 'rgba(38,28,22,.8)'; g.fillRect(x + 9, Y, 68, 2); for (let X = x + 10; X < x + 71;) { const w = 2.5 + az() * 5, hh = 6 + az() * 9; g.fillStyle = `hsl(${[12, 28, 45, 200, 215, 350, 130][az() * 7 | 0]},${18 + az() * 34}%,${30 + az() * 38}%)`; g.globalAlpha = .85; g.fillRect(X, Y - hh, w, hh); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(X + w * .2, Y - hh * .7, w * .6, hh * .22); X += w + .8; } g.globalAlpha = 1; } } }
+  }, 1);
   TX.chapa = lienzo(128, 128, (g, w, h) => { for (let i = 0; i < 16; i++) { const k = g.createLinearGradient(i * 8, 0, i * 8 + 8, 0); k.addColorStop(0, '#8f8f8f'); k.addColorStop(.5, '#f2f2f2'); k.addColorStop(1, '#8f8f8f'); g.fillStyle = k; g.fillRect(i * 8, 0, 8, h); } manchas(g, w, h, 9, 'rgba(140,62,28,.5)', 26); });
   TX.madera = lienzo(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = ['#8a6a4a', '#7a5b3e', '#94744f', '#6e5138'][az() * 4 | 0]; g.fillRect(0, i * 32, w, 32); g.fillStyle = '#2d1f14'; g.fillRect(0, i * 32, w, 2); for (let k = 0; k < 22; k++) { g.fillStyle = `rgba(40,25,12,${az() * .3})`; g.fillRect(az() * w, i * 32 + az() * 30, 20 + az() * 90, 1); } } });
   const S = ['MEGA ELECTRO', 'PERFUMES PARISITO', 'REMATE TOTAL', 'DON CAMBIO', 'CUBIERTAS YA', 'CHIPA PALACE', 'TERERÉ & CÍA', 'YERBA LA COMADRE', 'LANCHONETE DO ZÉ', 'FARMÁCIA BOA', 'PADARIA IPÊ', 'HOTEL TUCÁN', 'KIOSCO 24', 'PARRILLA EL MONTE', 'ELECTRÓNICA SOL', 'CÂMBIO · CAMBIO'];
@@ -228,18 +230,20 @@ const PARADAS = [], VEREDA_MUROS = [], RECORTE = [], ESTACIONADOS = [], PUESTOS 
 
 /* material con relieve y brillo propios (canal azul del relieve = aspereza). det = cuántas veces se repite el grano fino. Con lluvia se moja y junta charcos */
 const MOJADO = { value: 0 };
-function matPiso({ ns = 1, det = 0, brillo = 1, pared = 0, ...o }) {
+function matPiso({ ns = 1, det = 0, brillo = 1, pared = 0, largo = 1, doble = 0, viejo = 0, ...o }) {
   const m = new T.MeshStandardMaterial({ roughness: 1, ...o }); m.normalScale.set(ns, ns); m.envMapIntensity = pared ? 1.3 : 1;
-  m.onBeforeCompile = s => { s.uniforms.mojado = MOJADO; if (det) s.uniforms.grano = { value: TX.asf_d }; const D = det ? det.toFixed(1) : '1.0';
-    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform float mojado; ${det ? 'uniform sampler2D grano;' : ''}\nvoid main() {\nvec4 rel = texture2D(normalMap, vNormalMapUv * ${D}); ${pared || !det ? 'float charco = 0.;' : 'vec2 q = vMapUv; float charco = mojado * smoothstep(.5, .72, sin(q.x * 6.3 + sin(q.y * 19.) * 1.3) * sin(q.y * 27. + q.x * 4.) + .45 * sin(q.x * 23. + q.y * 41.) + .25 * texture2D(grano, q * 2.).r);'} float hum = mojado * ${pared ? '.25' : '1.'};`)
-      .replace('#include <map_fragment>', `#include <map_fragment>\n${det ? `diffuseColor.rgb *= texture2D(grano, vMapUv * ${D}).rgb * ${(2.1 * brillo).toFixed(2)};` : ''} diffuseColor.rgb *= 1. - .42 * hum - .2 * charco;`)
+  m.onBeforeCompile = s => { s.uniforms.mojado = MOJADO; if (det) s.uniforms.grano = { value: TX.asf_d }; if (pared) { s.uniforms.muro = { value: TX.muro }; s.uniforms.ladrillo = { value: TX.ladrillo || TX.muro }; } const D = det ? largo > 1 ? `vec2(${det.toFixed(1)}, ${(det * largo).toFixed(1)})` : det.toFixed(1) : '1.0';
+    s.fragmentShader = s.fragmentShader.replace('void main() {', `uniform float mojado; ${det ? 'uniform sampler2D grano;' : ''}${pared ? 'uniform sampler2D muro, ladrillo; float revoque, falta;' : ''}\nvoid main() {\nvec4 rel = texture2D(normalMap, vNormalMapUv * ${D}); ${pared || !det ? 'float charco = 0.;' : 'vec2 q = vMapUv; float charco = mojado * smoothstep(.5, .72, sin(q.x * 6.3 + sin(q.y * 19.) * 1.3) * sin(q.y * 27. + q.x * 4.) + .45 * sin(q.x * 23. + q.y * 41.) + .25 * texture2D(grano, q * 2.).r);'} float hum = mojado * ${pared ? '.25' : '1.'};`)
+      .replace('#include <map_fragment>', `${doble ? `/* dos fotos en una: tierra en el rojo, pasto en el verde; elige según el color del terreno */ vec3 tt = texture2D(map, vMapUv).rgb, t2 = texture2D(map, vMapUv * .137 + .31).rgb; float gr = smoothstep(-.02, .07, vColor.g - vColor.r * .95); diffuseColor.rgb *= mix(tt.r, tt.g, gr) * (.5 + 1.15 * mix(t2.r, t2.g, gr));` : '#include <map_fragment>'}
+${pared ? `/* revoque fotografiado, chorreado de humedad y, en las casas viejas, pedazos caídos con el ladrillo a la vista */ revoque = smoothstep(.25, .6, rel.b); vec3 mu = texture2D(muro, vMapUv * vec2(5., 4.)).rgb; float mancha = texture2D(muro, vMapUv * vec2(1.7, .43) + .2).b, grande = texture2D(muro, vMapUv * .61 + .37).b; diffuseColor.rgb *= mix(1., (.55 + .9 * mu.b) * (.74 + .5 * mancha), revoque);
+falta = ${viejo ? 'revoque * smoothstep(.69, .72, grande + (mu.b - .5) * .22)' : '0.'}; diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(ladrillo, vMapUv * vec2(8., 6.4)).rgb * (.6 + .6 * vColor.g), falta);` : ''}${det ? `diffuseColor.rgb *= texture2D(grano, vMapUv * ${D}).rgb * ${(2.1 * brillo).toFixed(2)};` : ''} diffuseColor.rgb *= 1. - .42 * hum - .2 * charco;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(mix(rel.b, rel.b * .5, hum), .04, charco);')
-      .replace('#include <normal_fragment_maps>', `vec3 mapN = rel.xyz * 2. - 1.; mapN.xy *= normalScale * (1. - charco); mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN);`); };
-  m.customProgramCacheKey = () => `piso${det}/${brillo}/${pared}`; return m;
+      .replace('#include <normal_fragment_maps>', `vec3 mapN = rel.xyz * 2. - 1.; mapN.xy *= normalScale * (1. - charco); ${pared ? 'mapN.xy += (mu.rg * 2. - 1.) * revoque * .9;' : ''} mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN);`); if (pared) s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= mix(3.2, 1., revoque);'); };
+  m.customProgramCacheKey = () => `piso${det}/${brillo}/${pared}/${doble}/${viejo}/${largo}`; return m;
 }
 /* las texturas de calle vienen como archivos; si alguna falla, queda la dibujada */
 async function cargarTexturas() {
-  const c = new T.TextureLoader; await Promise.all([['asfalto', 'calle', 1], ['cruce', 'cruce', 1], ['asf_d', 'asfalto_d', 0], ['asf_n', 'asfalto_n', 0], ['vereda', 'vereda', 1], ['vereda_n', 'vereda_n', 0], ['pasto', 'suelo', 1], ['pasto_n', 'suelo_n', 0]].map(async ([k, f, s]) => { let t; try { t = await c.loadAsync(`tex/${f}.webp`); } catch { if (k === 'asfalto' || k === 'cruce' || k === 'vereda') return; const n = /_n$/.test(k); t = new T.DataTexture(new Uint8Array(n ? [128, 128, 230, 255] : [122, 122, 122, 255]), 1, 1); t.needsUpdate = true; } t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = MOVIL ? 4 : 12; if (s) t.colorSpace = T.SRGBColorSpace; FOTO[k] = t; }));
+  const c = new T.TextureLoader; await Promise.all([['asfalto', 'calle', 1], ['cruce', 'cruce', 1], ['asf_d', 'asfalto_d', 0], ['asf_n', 'asfalto_n', 0], ['vereda', 'vereda', 1], ['vereda_n', 'vereda_n', 0], ['pasto', 'suelo', 1], ['pasto_n', 'suelo_n', 0], ['muro', 'muro', 0], ['ladrillo', 'ladrillo', 1], ['suelo', 'cemento', 1], ['chapa', 'chapa', 1], ['madera', 'tablas', 1], ['hojas', 'hojas', 1]].map(async ([k, f, s]) => { let t; try { t = await c.loadAsync(`tex/${f}.webp`); } catch { if (!/_[nd]$|pasto|muro/.test(k)) return; const n = /_n$/.test(k); t = new T.DataTexture(new Uint8Array(n ? [128, 128, 230, 255] : k === 'muro' ? [128, 128, 128, 255] : [122, 122, 122, 255]), 1, 1); t.needsUpdate = true; } t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = MOVIL ? /_[nd]$|muro|hojas/.test(k) ? 2 : 4 : 12; if (s) t.colorSpace = T.SRGBColorSpace; FOTO[k] = t; }));
 }
 const FOTO = {};
 function construirMundo(esc) {
@@ -248,8 +252,8 @@ function construirMundo(esc) {
   const masa = (mat, x, z) => CHK ? (CHK.M[mat] ??= new Masa) : (par(mat)[Math.floor(x / 190) + ',' + Math.floor(z / 190)] ??= new Masa);
   /* terreno */
   const cTierra = col('#a4553a'), cPasto = col('#63803a'), cSelva = col('#3d5a2a'), cBarro = col('#7c4630'), cRoca = col('#4c423b'), cCiudad = col('#8f7d6c');
-  const mTerr = matPiso({ map: TX.pasto, normalMap: TX.pasto_n, vertexColors: true, ns: .8 });
-  const cTierraAR = col('#b4512f'); const relieveT = t => { const N = 34, PASO = LADO / N, X0 = t.x - LADO / 2, Z0 = t.z - LADO / 2, g = new T.BufferGeometry, P = [], C = [], U = [], I = [], Q = [], H = []; let seco = false;
+  const mTerr = matPiso({ map: TX.pasto, normalMap: TX.pasto_n, vertexColors: true, ns: .9, doble: 1 });
+  const cTierraAR = col('#a4573b'); const relieveT = t => { const N = 34, PASO = LADO / N, X0 = t.x - LADO / 2, Z0 = t.z - LADO / 2, g = new T.BufferGeometry, P = [], C = [], U = [], I = [], Q = [], H = []; let seco = false;
     for (let j = -1; j <= N + 1; j++) for (let i = -1; i <= N + 1; i++) { const h = terreno(X0 + i * PASO, Z0 + j * PASO); H.push(h); if (h > agua(X0 + i * PASO) - 1) seco = true; } if (!seco) return; const W = N + 3;
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const x = X0 + i * PASO, z = Z0 + j * PASO, k = (j + 1) * W + i + 1, d = orilla(x, z), l = lejosCiudad(x, z); P.push(x, H[k], z); U.push(x / 5, z / 5); const nx = H[k - 1] - H[k + 1], nz = H[k - W] - H[k + W], q = Math.hypot(nx, 2 * PASO, nz); Q.push(nx / q, 2 * PASO / q, nz / q);
       const n = .5 + .5 * Math.sin(x * .09 + 2 * Math.sin(z * .07)) * Math.cos(z * .083 - x * .02); let c = cPasto.map((v, k) => mez(v, cTierra[k], n > .62 ? .75 : n * .35));
@@ -420,15 +424,15 @@ function construirMundo(esc) {
   /* mirador de las cataratas */
   { const z = IZ(SALTO) + 74, x = SALTO - 18, l = masa('madera', x, z), y = suelo(x - 2, z + 16); l.cubo(x, x + 8, y - .4, y + .35, z, z + 16, [1, 1, 1], 3); PLAT.push({ x0: x, x1: x + 8, z0: z, z1: z + 16, y: y + .35 }); }
 
-  const luzF = (a, k = 1) => { const m = matPiso({ map: a[0], normalMap: a[2], emissiveMap: a[1], emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, ns: 1, pared: 1 }); AMB.nocturnos.push([m, k]); return m; };
+  const luzF = (a, k = 1, viejo = 0) => { const m = matPiso({ map: a[0], normalMap: a[2], emissiveMap: a[1], emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, ns: 1, pared: 1, viejo }); AMB.nocturnos.push([m, k]); return m; };
   const PUBL = new Set(MAPA.poi.filter(q => q[3]).map(q => q[2])), txL = lienzo(2048, 2048, g => MAPA.cart.forEach((n, i) => { const x = (i >> 6) * 512, y = (i % 64) * 32, f = PUBL.has(i) ? ['#f2f1ea', '#1d4e7c'] : /FARMACIA|ÓPTICA|SANATORIO|ODONTO/.test(n) ? ['#137a43', '#fff'] : /HOTEL|HOSTEL|POSADA|CABAÑAS|HOSPEDAJE/.test(n) ? ['#5b3420', '#f3dfb4'] : /PARRILLA|RESTAU|COMIDAS|PIZZ|BAR$|CERVE|CAFÉ/.test(n) ? ['#a3271c', '#ffe9a8'] : /REGIONALES|CUEROS|YERBA|ARTES/.test(n) ? ['#6f4a26', '#fff3d6'] : ['#1c5f9e #c8372d #e0a81c #2f7d4c #503f7d'.split(' ')[i % 5], '#fff']; g.fillStyle = f[0]; g.fillRect(x, y, 512, 32); g.fillStyle = f[1]; g.font = '400 24px Anton,Impact,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, x + 256, y + 17.5, 494); }), false); txL.anisotropy = 8;
   const mLet = new T.MeshStandardMaterial({ map: txL, emissiveMap: txL, emissive: 0xffffff, emissiveIntensity: .15, roughness: .6 }), mFoco = new T.MeshStandardMaterial({ color: '#ffe6a8', emissive: '#ffcf70', emissiveIntensity: .5 }); AMB.nocturnos.push([mLet, .75, .15], [mFoco, 3, .3]);
   const MAT = {
     grafi: new T.MeshStandardMaterial({ map: TX.grafi, vertexColors: true, roughness: .9, transparent: true, alphaTest: .12, polygonOffset: true, polygonOffsetFactor: -2 }),
-    asfalto: matPiso({ map: TX.asfalto, normalMap: TX.asf_n, det: 5 }), asfaltoAR: matPiso({ map: TX.asfalto, normalMap: TX.asf_n, det: 5 }), letrero: mLet, foco: mFoco, cruce: matPiso({ map: TX.cruce, normalMap: TX.asf_n, det: 5 }), cordon: matPiso({ map: TX.cruce, normalMap: TX.asf_n, vertexColors: true, det: 1, brillo: 2.6 }), cebra: new T.MeshStandardMaterial({ map: TX.cebra, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: .9 }), vereda: matPiso({ map: TX.vereda, normalMap: TX.vereda_n, vertexColors: true, ns: .9 }), pasto: matPiso({ map: TX.pasto, normalMap: TX.pasto_n, vertexColors: true, ns: .8 }),
-    liso: new T.MeshStandardMaterial({ map: TX.suelo, vertexColors: true, roughness: .85 }), casa: luzF(TX.casa), local: luzF(TX.local, 1.2), depto: luzF(TX.depto), torre: luzF(TX.torre), chapa: new T.MeshStandardMaterial({ map: TX.chapa, vertexColors: true, roughness: .55, metalness: .35 }), madera: new T.MeshStandardMaterial({ map: TX.madera, vertexColors: true, roughness: .9 }),
+    asfalto: matPiso({ map: TX.asfalto, normalMap: TX.asf_n, det: 6, largo: 2 }), asfaltoAR: matPiso({ map: TX.asfalto, normalMap: TX.asf_n, det: 6, largo: 2 }), letrero: mLet, foco: mFoco, cruce: matPiso({ map: TX.cruce, normalMap: TX.asf_n, det: 5 }), cordon: matPiso({ map: TX.cruce, normalMap: TX.asf_n, vertexColors: true, det: 1, brillo: 2.6 }), cebra: new T.MeshStandardMaterial({ map: TX.cebra, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: .9 }), vereda: matPiso({ map: TX.vereda, normalMap: TX.vereda_n, vertexColors: true, ns: .9 }), pasto: matPiso({ map: TX.pasto, normalMap: TX.pasto_n, vertexColors: true, ns: .9, doble: 1 }),
+    liso: new T.MeshStandardMaterial({ map: TX.suelo, vertexColors: true, roughness: .85 }), casa: luzF(TX.casa, 1, 1), local: luzF(TX.local, 1.2), depto: luzF(TX.depto), torre: luzF(TX.torre), chapa: new T.MeshStandardMaterial({ map: TX.chapa, vertexColors: true, roughness: .55, metalness: .35 }), madera: new T.MeshStandardMaterial({ map: TX.madera, vertexColors: true, roughness: .9 }),
     carteles: new T.MeshStandardMaterial({ map: TX.carteles, emissiveMap: TX.carteles, emissive: 0xffffff, emissiveIntensity: .1, roughness: .6 })
-  }; MAT.asfaltoAR.color.setRGB(2.3, 1.6, 1.25); AMB.nocturnos.push([MAT.carteles, 1.1, .08]); MAT.pasto.polygonOffset = true; MAT.pasto.polygonOffsetFactor = -1;
+  }; MAT.asfaltoAR.color.setRGB(1.75, 1.42, 1.22); AMB.nocturnos.push([MAT.carteles, 1.1, .08]); MAT.pasto.polygonOffset = true; MAT.pasto.polygonOffsetFactor = -1;
   AMB.suelos = [MAT.cebra]; MAT.asfalto.polygonOffset = MAT.cruce.polygonOffset = true; MAT.asfalto.polygonOffsetFactor = -2; MAT.cruce.polygonOffsetFactor = -3; const malla = (g, k) => { const m = new T.Mesh(g.geo(), MAT[k]); m.receiveShadow = true; m.castShadow = !['asfalto', 'cruce', 'cebra', 'vereda', 'cordon', 'pasto'].includes(k); m.matrixAutoUpdate = false; esc.add(m); m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere; RECORTE.push([m, b.center.x, b.center.z, b.radius]); }; for (const k in M) for (const c in M[k]) malla(M[k][c], k);
 
   /* agua */
@@ -441,7 +445,7 @@ function construirMundo(esc) {
   const nb = MOVIL ? 70 : 140, bp = new Float32Array(nb * 3); for (let i = 0; i < nb; i++) bp.set([SALTO - 3 - az() * 20, az() * 13, zc - 58 + az() * 116], i * 3); const bg = new T.BufferGeometry; bg.setAttribute('position', new T.BufferAttribute(bp, 3)); AMB.bruma = new T.Points(bg, new T.PointsMaterial({ map: TX.brillo, size: 19, transparent: true, opacity: .16, depthWrite: false, color: 0xf4efe6 })); esc.add(AMB.bruma);
 
   /* vegetación en tandas para que el recorte por cámara sirva */
-  const hoja = new T.MeshStandardMaterial({ map: TX.hojas, alphaTest: .45, side: T.DoubleSide, roughness: .9 }), palm = new T.MeshStandardMaterial({ map: TX.palma, alphaTest: .4, side: T.DoubleSide, roughness: .85 }), tronco = new T.MeshStandardMaterial({ color: '#6e5742', roughness: 1 });
+  const hoja = new T.MeshStandardMaterial({ map: TX.hojas, alphaTest: .45, alphaToCoverage: true, side: T.DoubleSide, roughness: .9 }), palm = new T.MeshStandardMaterial({ map: TX.palma, alphaTest: .4, side: T.DoubleSide, roughness: .85 }), tronco = new T.MeshStandardMaterial({ color: '#6e5742', roughness: 1 });
   const carta = (w, h, x, y, z, rx, ry) => { const q = new T.PlaneGeometry(w, h), uv_ = q.attributes.uv; for (let i = 0; i < 4; i++) uv_.setX(i, .11 + uv_.getX(i) * .89); q.rotateX(rx); q.rotateY(ry); q.translate(x, y, z); const n = q.attributes.normal, p = q.attributes.position; for (let i = 0; i < 4; i++) { const v = new V3(p.getX(i), p.getY(i) - 3, p.getZ(i)).normalize(); n.setXYZ(i, v.x, Math.abs(v.y) * .7 + .4, v.z); } return q; };
   /* luz de copa redonda: la normal sale del centro y no cambia al mirar la hoja de atrás; abajo y adentro, más oscuro */
   for (const m of [hoja, palm]) { m.vertexColors = true; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); }; m.customProgramCacheKey = () => 'hoja'; }
@@ -484,14 +488,14 @@ gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` })); cielo.frustumCulled = false; esc.add(cielo);
-  const sol = new T.DirectionalLight(0xffffff, 3); sol.castShadow = true; const sm = sol.shadow; sm.mapSize.setScalar(MOVIL ? 1024 : 2048); const L = MOVIL ? 38 : 60; Object.assign(sm.camera, { left: -L, right: L, top: L, bottom: -L, near: 10, far: 260 }); sm.bias = -.0006; sm.normalBias = .05; esc.add(sol, sol.target);
+  const sol = new T.DirectionalLight(0xffffff, 3); sol.castShadow = true; const sm = sol.shadow; sm.mapSize.setScalar(MOVIL ? 1536 : 2048); const L = MOVIL ? 38 : 60; Object.assign(sm.camera, { left: -L, right: L, top: L, bottom: -L, near: 10, far: 260 }); sm.bias = -.0006; sm.normalBias = .05; esc.add(sol, sol.target);
   const hemi = new T.HemisphereLight(0xffffff, 0x8a5a40, 1); esc.add(hemi); esc.fog = new T.Fog(0xffffff, 60, MOVIL ? 290 : 470);
   const pm = new T.PMREMGenerator(ren), envs = {}; const mini = new T.Scene, piso_ = new T.Mesh(new T.CircleGeometry(700, 24).rotateX(-Math.PI / 2).translate(0, -2, 0), new T.MeshBasicMaterial({ color: '#4a4642', fog: false })), MA = new T.MeshBasicMaterial({ vertexColors: true, fog: false }), casas_ = new T.Mesh(T.mergeGeometries(Array.from({ length: 40 }, (_, i) => { const a = i / 40 * 6.2832, h = 3 + (i * 7919 % 11); return pinta(new T.BoxGeometry(6.5, h, 6).translate(0, h / 2 - 2, 38).rotateY(a), ['#b9ab96', '#cfc6b6', '#8d8577', '#5d6a48', '#a58d78'][i * 31 % 5]); })), MA); mini.add(piso_, casas_);
   const K = [ /* hora, arriba, abajo, color sol, fuerza sol, fuerza ambiente */
     [0, '#070b16', '#141b2b', '#8aa2d6', 1.2, 2.3], [5.2, '#0d1426', '#2b2a3c', '#8aa2d6', 1.1, 2.1], [6.4, '#4b6a94', '#f0a773', '#ffb27a', 1.6, .8], [8, '#5b90bd', '#ead9bd', '#ffdca4', 3.9, .8], [13, '#4a86bd', '#dcd9c8', '#fff0d2', 4.4, .95], [16.4, '#5585ae', '#ecd3a6', '#ffd08c', 4.3, .72], [17.8, '#4d6f9c', '#f0b67c', '#ffb164', 3.7, .62], [19, '#3c4a78', '#e87a48', '#ff8d4c', 1.9, .7], [20.2, '#111830', '#3f3047', '#8aa2d6', 1.1, 2.1], [24, '#070b16', '#141b2b', '#8aa2d6', 1.2, 2.3]];
   const A = new T.Color, B = new T.Color; let ult = -1;
   let cr = 0;
-  let fcx = 1e9, fcz = 0; return (hora, foco) => { AMB.trozos(foco); if (!(cr++ % 12) || Math.abs(foco.x - fcx) + Math.abs(foco.z - fcz) > 25) { fcx = foco.x; fcz = foco.z; const f = esc.fog.far; for (const [m, x, z, r] of RECORTE) m.visible = Math.hypot(x - foco.x, z - foco.z) < r + f + 15; }
+  let fcx = 1e9, fcz = 0; return (hora, foco) => { foco = AMB.foco || foco; AMB.trozos(foco); if (!(cr++ % 12) || Math.abs(foco.x - fcx) + Math.abs(foco.z - fcz) > 25) { fcx = foco.x; fcz = foco.z; const f = esc.fog.far; for (const [m, x, z, r] of RECORTE) m.visible = Math.hypot(x - foco.x, z - foco.z) < r + f + 15; }
     let i = 0; while (K[i + 1][0] <= hora && i < K.length - 2) i++; const a = K[i], b = K[i + 1], t = lim((hora - a[0]) / (b[0] - a[0]), 0, 1), c = (k, o) => o.copy(A.set(a[k])).lerp(B.set(b[k]), t);
     c(1, u.arriba.value); c(2, u.abajo.value); c(3, u.csol.value); sol.color.copy(u.csol.value); sol.intensity = mez(a[4], b[4], t); hemi.intensity = mez(a[5], b[5], t); hemi.color.copy(u.arriba.value).lerp(B.set('#fff'), .45);
     const ll = AMB.lluvia || 0; if (ll) { B.set('#7d868c').multiplyScalar(lim(u.abajo.value.r + u.abajo.value.g + u.abajo.value.b, .06, 1.4) / 1.4); u.abajo.value.lerp(B, ll * .85); u.arriba.value.lerp(B, ll * .8); u.csol.value.multiplyScalar(1 - ll * .9); sol.intensity *= 1 - ll * .8; } esc.fog.near = mez(24, 12, ll); esc.fog.far = (AHORRO ? 170 : MOVIL ? 255 : 430) * (1 - ll * .35); MOJADO.value = ll; for (const m of AMB.suelos) m.roughness = mez(.93, .28, ll);

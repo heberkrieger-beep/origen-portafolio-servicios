@@ -13,7 +13,7 @@ function elegirArma(k) { if (J.arm === k || J.arrestando || J.caido) return; J.a
   f.addEventListener('pointerdown', e => { e.preventDefault(); if (!pausa) abre(l.hidden); }); l.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; elegirArma(b.dataset.k || null); abre(false); });
   cv.addEventListener('pointerdown', () => { if (!l.hidden) abre(false); });
   let t = 0; GANCHOS.pinta.push(dt => { if ((t -= dt) > 0) return; t = .1; const ok = !J.veh && !J.nada && !J.foto && !J.arrestando && misArmas().length > 0; if (s.hidden === ok) { s.hidden = !ok; if (!ok) abre(false); } const a = J.arm, h = ok ? `${a}|${a && balasDe(a)}|${J.recarga > 0}` : ''; if (s._h !== h) { s._h = h; f.innerHTML = a ? `<img alt="" src="${iconoArma(a, '#f6ead2')}"><span>${J.recarga > 0 ? 'Recargando…' : balasDe(a) || ARMAS[a][0]}</span>` : `<span>Armas${TACTIL ? '' : ' (Q)'}</span>`; f.ariaLabel = a ? `${ARMAS[a][0]}. Cambiar de arma` : 'Elegir arma'; f.classList.toggle('poca', !!a && esTiro(a) && a !== 'granada' && (CARG[a] ?? 9) < CARGADOR[a] * .25); }
-    document.body.classList.toggle('armado', TACTIL && ok && esTiro(a)); document.body.classList.toggle('lio', LIO); $('#bZ').classList.toggle('on', !!TEC.apunta); });
+    document.body.classList.toggle('armado', TACTIL && ok && esTiro(a)); document.body.classList.toggle('lio', LIO); document.body.classList.toggle('lleno', esTiro(a) && ((CARG[a] ?? CARGADOR[a]) >= Math.min(CARGADOR[a], G.armas[a]) || a === 'granada')); $('#bZ').classList.toggle('on', !!TEC.apunta); });
   /* apuntar: en el celular queda puesto hasta que lo sacás */
   $('#bZ').addEventListener('pointerdown', e => { e.preventDefault(); if (!pausa) TEC.apunta = !TEC.apunta; }); }
 /* ---------- mira telescópica ---------- */

@@ -3,7 +3,7 @@
 class Corte extends Error { }
 const V = (x, z) => ({ x, z }), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 function obj(txt, pos = null) { if (!MI) return; MI.txt = txt; MI.pos = pos; gpsT = 0; pintaObj(); }
-function pintaObj() { const o = $('#obj'); o.textContent = ''; if (MI) { const s = document.createElement('small'); s.textContent = MI.n; o.append(s, MI.txt + (MI.reloj > 0 ? ` (${Math.ceil(MI.reloj)} s)` : '')); } else if (G && !G.vio.obj) { o.textContent = 'Andá al signo «!» del mapa para trabajar'; } }
+function pintaObj() { const o = $('#obj'); o.textContent = ''; o.classList.toggle('fijo', !!MI); if (MI) { const s = document.createElement('small'); s.textContent = MI.n; o.append(s, MI.txt + (MI.reloj > 0 ? ` (${Math.ceil(MI.reloj)} s)` : '')); } else if (G && !G.vio.obj) { o.textContent = 'Andá al signo «!» del mapa para trabajar'; } }
 /* espera a que se cumpla algo; «falla» devuelve el motivo si se perdió */
 const espera = (cond, falla) => new Promise((ok, no) => { if (!MI) return no(new Corte); MI.esp.push({ cond, falla, ok, no }); });
 const ir = (txt, pos, r = 6, extra = () => true, falla) => { obj(txt, pos); return espera(() => dist(J.p, pos) < r && extra(), falla); };
@@ -101,7 +101,7 @@ async function casoCIA() {
 }
 let foto_ = null; function sacarFoto() { son.ruido(6000, .06, .5, 'highpass'); $('#gran').style.background = '#fff'; setTimeout(() => $('#gran').style.background = '', 70); foto_?.(); }
 async function opFoto() {
-  const L = de([V(CIUDAD[2].plaza.x + 3, CIUDAD[2].plaza.z + 2), V(CIUDAD[1].plaza.x, CIUDAD[1].plaza.z + 1), V(CIUDAD[0].plaza.x - 3, CIUDAD[0].plaza.z)]); await hablar(13, 'Jefa Miller', `Hay un encuentro en ${PAIS[paisDe(L.x, L.z)].n}. <b>Sacales tres fotos sin acercarte a menos de 9 metros.</b> La cámara va con ${TACTIL ? 'el botón «Cámara»' : 'la tecla C'}.`);
+  const L = de([V(CIUDAD[2].plaza.x + 3, CIUDAD[2].plaza.z + 2), V(CIUDAD[1].plaza.x, CIUDAD[1].plaza.z + 1), V(CIUDAD[0].plaza.x - 3, CIUDAD[0].plaza.z)]); await hablar(13, 'Jefa Miller', `Hay un encuentro en ${PAIS[paisDe(L.x, L.z)].n}. <b>Sacales tres fotos sin acercarte a menos de 9 metros.</b> La cámara va con ${TACTIL ? 'el botón de la cámara' : 'la tecla C'}.`);
   return correr('El encuentro', 'Vigilancia', async m => { const a = per(6, L.x, L.z, { r: Math.PI / 2 }), b = per(4, L.x + 1.3, L.z, { r: -Math.PI / 2 }); a.anim('hablar'); b.anim('hablar'); await ir('Acercate al encuentro', L, 45); let n = 0, u = -9; obj('Sacá 3 fotos: entre 9 y 40 metros (0/3)', L); m.sinBaliza = 1; foto_ = () => { const d = dist(J.p, L), A = Math.abs(angDif(camY, Math.atan2(L.x - J.p.x, L.z - J.p.z))); if (d > 42) return aviso('Muy lejos, no se les ve la cara'); if (A > .12) return aviso('No están en el cuadro'); if (!seVen(J.p, a.p)) return aviso('Hay algo en el medio'); if (tiempo - u < 2.5) return aviso('Esperá otro gesto'); u = tiempo; n++; obj(`Sacá 3 fotos: entre 9 y 40 metros (${n}/3)`, L); }; await espera(() => n >= 3, () => dist(J.p, L) < 8.5 ? 'Te vieron la cara' : a.caido || b.caido ? 'Los necesitábamos enteros' : ''); foto_ = null; }, 300);
 }
 async function opSeguir() {
