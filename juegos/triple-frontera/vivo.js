@@ -5,7 +5,7 @@ const BURBUJAS = []; function decir(p, t, s = 3.4) {
   if (!p?.g || p.caido || p.oculto) return; let d = BURBUJAS.find(q => q.p === p) || BURBUJAS.find(q => !q.p); if (!d) { if (BURBUJAS.length >= 4) return; const c = document.createElement('canvas'); c.width = 512; c.height = 72; const m = new T.CanvasTexture(c); m.colorSpace = T.SRGBColorSpace; d = { c, m, s: new T.Sprite(new T.SpriteMaterial({ map: m, depthTest: false, transparent: true })) }; d.s.scale.set(2.9, .41, 1); d.s.renderOrder = 9; esc.add(d.s); BURBUJAS.push(d); }
   const g = d.c.getContext('2d'); g.clearRect(0, 0, 512, 72); g.font = '700 34px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; const w = Math.min(508, g.measureText(t).width + 34); g.fillStyle = 'rgba(244,236,216,.94)'; g.beginPath(); g.roundRect ? g.roundRect(256 - w / 2, 5, w, 60, 14) : g.rect(256 - w / 2, 5, w, 60); g.fill(); g.fillStyle = '#1c1512'; g.fillText(t, 256, 46, 480); d.m.needsUpdate = true; d.p = p; d.t = s; d.s.visible = true;
 }
-GANCHOS.pinta.push(dt => { for (const d of BURBUJAS) if (d.p) { if (!pausa) d.t -= dt; if (d.t <= 0 || d.p.caido || !PERSONAS.has(d.p)) { d.p = null; d.s.visible = false; } else d.s.position.set(d.p.p.x, d.p.p.y + (d.p.agacha ? 1.5 : 2.08), d.p.p.z); } });
+GANCHOS.pinta.push(dt => { for (const d of BURBUJAS) if (d.p) { if (!pausa) d.t -= dt; if (d.t <= 0 || d.p.caido || !PERSONAS.has(d.p)) { d.p = null; d.s.visible = false; } else { d.s.position.set(d.p.p.x, d.p.p.y + (d.p.agacha ? 1.5 : 2.08), d.p.p.z); /* pegado a la cámara taparía todo */ d.s.visible = d.s.position.distanceTo(cam.position) > 2.6; } } });
 
 /* ---------- viajes en la calle ---------- */
 const CAMINO = new WeakMap, DURA = 3; let alarT = 0, sigo = null;
