@@ -32,7 +32,7 @@ GANCHOS.paso.push(dt => { if ((hitT -= dt) < 0) { hitT = 4; if (!MI) hitos(); } 
 /* ---------- mercado negro: los autos robados se venden en el desarmadero ---------- */
 const DESARME = [enTramo('a12', 'a13', .25, 7.8), enTramo('s3', 's4', .25, 7.8), enTramo('k2', 'k4', .25, 7.8)], DUENO = ['El Turco', 'Seu Nego', 'Don Cándido'], PEDIBLES = ['sedan', 'hatch', 'suv', 'pickup', 'furgon', 'moto', 'cupe', 'lujosa'], COLOR_N = { '#e9e9e6': 'blanco', '#1c1d20': 'negro', '#8d9297': 'gris', '#b3252c': 'rojo', '#2a4d84': 'azul', '#c8c9c4': 'plata' };
 /* cada seis horas de juego piden otros modelos, y pagan el doble */
-const pedidos = () => { const r = azar(9000 + Math.floor(G.jug / 6)), L = PEDIBLES.slice(); return [0, 1, 2].map(() => L.splice(r() * L.length | 0, 1)[0]); }, robado = v => v && !v.prop && !v.mision && !v.red && !v.venta && !v.m.bote && !v.m.heli && v.tipo !== 'colectivo';
+const pedidos = () => { const r = azar(9000 + Math.floor(G.jug / 6)), L = PEDIBLES.slice(); return [0, 1, 2].map(() => L.splice(r() * L.length | 0, 1)[0]); }, robado = v => v && !v.prop && !v.org && !v.mision && !v.red && !v.venta && !v.m.bote && !v.m.heli && v.tipo !== 'colectivo';
 const satura = () => { const d = G.des ??= { n: 0, t: 0 }; d.n = Math.max(0, d.n - (G.jug - d.t) * .25); d.t = G.jug; return d; };
 function pagaRobado(v) { const p = PRECIO[v.tipo] || (v.m.poli ? 3200 : 900), ped = pedidos().includes(v.tipo); return Math.round(Math.min(p * .36, 1400 + p * .09) * lim(.35 + v.hp / 100 * .65, .2, 1) * (ped ? 2 : 1) * Math.max(.4, 1 - satura().n * .1) / 10) * 10; }
 let desF = null, desAb = 0; async function desarmar(p) {

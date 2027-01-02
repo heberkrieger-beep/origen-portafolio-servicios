@@ -58,7 +58,7 @@ function dejaEn(v) { let sobra = peso() - cupo(), lu = lugarV(v), q = {}; if (so
 let baT = 0; function baules() {
   const s = J.dentro != null ? J.puerta || SITIO.dep[J.dentro] : J.p; if (!s) return;
   for (const v of CERCA) { const esta = VEH.has(v), vive = v.hp > 0 && (esta || G.autos.includes(v.prop)); /* la grúa lo cambia de lugar: la carga va con él */ if (vive && esta && (v === J.veh || dist(v.p, s) < 80)) continue; CERCA.delete(v); const n = dejaEn(v); if (!n) continue; if (vive) aviso(`Quedaron ${n} de carga en tu ${v.m.n.toLowerCase()}`, 5); else { delete duenoB(v).baul; aviso(`Se perdieron ${n} de carga con el vehículo`, 6); } }
-  for (const v of VEH) { if (CERCA.has(v) || v.red || v.mision || v.venta || v.hp <= 0 || !(v.prop || v.mio) || !lugarV(v) || v !== J.veh && dist(v.p, s) > 65) continue; CERCA.add(v); const b = duenoB(v).baul; if (b) { junta(b); delete duenoB(v).baul; } }
+  for (const v of VEH) { if (CERCA.has(v) || v.red || v.org || v.mision || v.venta || v.hp <= 0 || !(v.prop || v.mio) || !lugarV(v) || v !== J.veh && dist(v.p, s) > 65) continue; CERCA.add(v); const b = duenoB(v).baul; if (b) { junta(b); delete duenoB(v).baul; } }
 }
 GANCHOS.paso.push(dt => { if ((baT -= dt) < 0) { baT = .3; baules(); } });
 GANCHOS.inicio.push(() => { CERCA.clear(); if (G.bs) { junta(G.bs); delete G.bs; } });

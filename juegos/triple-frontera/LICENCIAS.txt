@@ -27,10 +27,10 @@ SOFTWARE.
 
 Trazado de calles (calles.js): adaptado de datos (c) colaboradores de OpenStreetMap, licencia ODbL 1.0. https://www.openstreetmap.org/copyright
 
-Radio (carpeta musica): rock de dominio publico (CC0), los mismos temas de Rock Colorado: western, punk y detour, mezclados y recomprimidos.
+Radio (carpeta musica): rock de dominio publico (CC0), los mismos temas de Rock Colorado: western, punk y detour, mezclados y recomprimidos. Reggae: "Reggae" (OpenGameArt). Funk: "Make Money", de HoliznaCC0. Bossa: "Bossa shop theme", de SpringySpringo. Los tres, CC0 1.0.
 
 Texturas de calle, vereda, suelo, paredes, chapa, madera y hojas (carpeta tex): hechas a partir de materiales de ambientCG, dominio publico (CC0 1.0). https://ambientcg.com
 
 Carrocerías de los vehículos: creadas para este juego.
 
-Sonidos (efectos.js): grabaciones de dominio publico (CC0 1.0), recortadas y comprimidas para el juego. Disparos y mecanismos: The Free Firearm Sound Library. Motores y arranque: Car Engine Sound Library, tomas CC0 (https://github.com/theworker02/car-engine-sound-library). Lanchas, helicoptero, ciudad, rio, catarata, pajaros, grillos, lluvia, sirena, pasos, golpes, choque, derrape, bocina y puertas: autores CC0 de OpenGameArt, Freesound y Kenney.
+Sonidos (efectos.js): grabaciones de dominio publico (CC0 1.0), recortadas y comprimidas para el juego. Disparos y mecanismos: The Free Firearm Sound Library. Motores y arranque: Car Engine Sound Library, tomas CC0 (https://github.com/theworker02/car-engine-sound-library). Lanchas, helicoptero, ciudad, rio, catarata, pajaros, grillos, lluvia, sirena, gritos, pasos, golpes, choque, derrape, bocina y puertas: autores CC0 de OpenGameArt, Freesound y Kenney.
