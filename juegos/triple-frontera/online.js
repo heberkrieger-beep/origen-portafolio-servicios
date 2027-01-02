@@ -23,7 +23,7 @@ RED.extra = () => { if (!enL()) return {}; const o = O(); return { nv: nivel(o.x
 RED.lee = (o, d) => { o.nv = num(d.nv, 0, 999) | 0; o.banda = txt(d.bd || '', 4); o.paz = d.pz !== 0; o.pat = num(d.pa_, 0, 1e9); o.zn = num(d.zn, 0, 400); o.mt = num(d.mt, 0, 1e4); o.mk = (Array.isArray(d.mk) ? d.mk : []).slice(0, 5).filter(q => Array.isArray(q) && (q[1] in BIENES || (typeof q[1] === 'string' && q[1].startsWith('a:') && VENDIBLES.includes(q[1].slice(2))))).map(q => ({ id: num(q[0], 0, 1e9) | 0, k: q[1], n: num(q[2], 1, 200) | 0, p: Math.max(1, num(q[3], 1, 99999) | 0), c: /^#[0-9a-f]{6}$/i.test(q[4]) ? q[4] : null })); };
 /* pelea entre jugadores: solo si los dos la tienen activada y no son de la misma banda */
 RED.rival = o => RED.modo === 'bandos' ? o.bando !== RED.yo.bando : enL() && !O().paz && o.paz === false && !(O().banda && o.banda === O().banda) && !(J.salvo > tiempo);
-const patrimonio = () => G.dinero + G.banco.saldo + O().caja + O().casas.reduce((s, k) => s + CASAS[k][1] * .8, 0) + Object.keys(G.neg).reduce((s, k) => s + NEG[k][2], 0) + G.autos.reduce((s, e) => s + valeAuto(e), 0) + LUJO.agua.reduce((s, x) => s + (G.cosas[x[0]] ? x[1] : 0), 0);
+const patrimonio = () => G.dinero + G.banco.saldo + (G.orga?.c || 0) + O().caja + O().casas.reduce((s, k) => s + CASAS[k][1] * .8, 0) + Object.keys(G.neg).reduce((s, k) => s + NEG[k][2], 0) + G.autos.reduce((s, e) => s + valeAuto(e), 0) + LUJO.agua.reduce((s, x) => s + (G.cosas[x[0]] ? x[1] : 0), 0);
 
 /* ---------- mensajes entre jugadores ---------- */
 const DICHOS = ['¡Hola!', '¡Vengan al evento!', '¿Jugamos una carrera?', 'Tengo cosas en venta', 'Cuidado, hay policía', 'Subite que te llevo', '¡Gracias!', '¡Buena esa!']; const ESPERO = new Map; let ultMalo = null;

@@ -1,7 +1,7 @@
 /* TRIPLE FRONTERA · locales: concesionarias con autos a la vista para mirar y comprar, y La Cueva con las armas colgadas */
 'use strict';
 /* ---------- catálogo: 0 = usados en Iguazú, 1 = importados en Foz ---------- */
-const VENTA = [[['sedan', 900, 'Para no llamar la atención'], ['moto', 430, 'Pasa por cualquier lado'], ['hatch', 700, 'Chico y gasta poco'], ['pickup', 1550, 'Aguanta golpes'], ['furgon', 2100, 'Lugar para mercadería']], [['cupe', 9500, 'Más de 190 km/h. Se da vuelta todo el mundo'], ['suv', 3200, 'Alta, cómoda y firme'], ['pickup', 1700, 'Aguanta golpes'], ['sedan', 1000, 'Para no llamar la atención'], ['camion', 5200, 'Lento, pero lleva 60 más de peso'], ['moto', 500, 'Pasa por cualquier lado']]];
+const VENTA = [[['sedan', 900, 'Para no llamar la atención'], ['moto', 430, 'Pasa por cualquier lado'], ['hatch', 700, 'Chico y gasta poco'], ['pickup', 1550, 'Aguanta golpes'], ['furgon', 2100, 'Lleva 45 de carga']], [['cupe', 9500, 'Más de 190 km/h. Se da vuelta todo el mundo'], ['suv', 3200, 'Alta, cómoda y firme'], ['pickup', 1700, 'Aguanta golpes'], ['sedan', 1000, 'Para no llamar la atención'], ['camion', 5200, 'Lento, pero lleva 100 de carga'], ['moto', 500, 'Pasa por cualquier lado']]];
 const PINT = ['#f4f4f2', '#1c1d20', '#8d9297', '#d11f2d', '#1d5fc4', '#f0b92d', '#1f7a45', '#e0651f'], LOTE = [GRANDE.conAR, GRANDE.conBR], EXPO = [[], []];
 /* foto de un auto, hecha una sola vez */
 const fotoA = {}; function fotoAuto(t, c) {
