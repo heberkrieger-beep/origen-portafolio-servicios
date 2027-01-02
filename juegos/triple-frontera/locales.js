@@ -6,7 +6,7 @@ const PINT = ['#f4f4f2', '#1c1d20', '#8d9297', '#d11f2d', '#1d5fc4', '#f0b92d', 
 /* foto de un auto, hecha una sola vez */
 const fotoA = {}; function fotoAuto(t, c) {
   const id = t + c; if (fotoA[id]) return fotoA[id]; const F = fotoAuto; if (!F.e) { const e = F.e = new T.Scene; e.add(new T.HemisphereLight(0xffffff, 0x8a7a6a, 2.4)); const s = new T.DirectionalLight(0xfff0d8, 3.2); s.position.set(3, 5, 4); e.add(s); e.environment = esc.environment; e.background = new T.Color('#1f6f78'); F.c = new T.PerspectiveCamera(26, 1.8, .1, 60); }
-  const v = new Vehiculo(F.e, t, 0, 0, .7, c); VEH.delete(v); v.p.set(0, 0, 0); v.g.rotation.set(0, .7, 0); const L = v.m.L, ru = new T.InstancedMesh(ruedas.geometry, ruedas.material, 12), r0 = ruedas; ruedas = ru; ru.count = v.poneRuedas(0); ruedas = r0; F.e.add(ru); F.c.position.set(0, L * .32, L * 1.9); F.c.lookAt(0, L * .12, 0);
+  const v = new Vehiculo(F.e, t, 0, 0, .7, c); VEH.delete(v); v.p.set(0, 0, 0); v.g.rotation.set(0, .7, 0); if (v.m.heli) rotorDe(v); const L = v.m.L, ru = new T.InstancedMesh(ruedas.geometry, ruedas.material, 12), r0 = ruedas; ruedas = ru; ru.count = v.poneRuedas(0); ruedas = r0; F.e.add(ru); F.c.position.set(0, L * .32, L * 1.9); F.c.lookAt(0, L * .12, 0);
   const sh = ren.shadowMap.enabled; ren.shadowMap.enabled = false; ren.setPixelRatio(1); ren.setSize(324, 180, false); ren.render(F.e, F.c); const k = document.createElement('canvas'); k.width = 324; k.height = 180; k.getContext('2d').drawImage(ren.domElement, 0, 0); ren.shadowMap.enabled = sh; v.quitar(); ru.removeFromParent(); ru.dispose(); medida(); return fotoA[id] = k.toDataURL('image/jpeg', .85);
 }
 const barraM = (n, v) => `<span>${n}<div class="med"><i style="width:${lim(v, 4, 100)}%"></i></div></span>`;
