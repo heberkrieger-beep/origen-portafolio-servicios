@@ -33,4 +33,4 @@ Texturas de calle, vereda, suelo, paredes, chapa, madera y hojas (carpeta tex): 
 
 Carrocerías de los vehículos: creadas para este juego.
 
-Sonidos (efectos.js): grabaciones de dominio publico (CC0 1.0), recortadas y comprimidas para el juego. Disparos y mecanismos: The Free Firearm Sound Library. Choque, derrape, bocina, arranque y puertas: autores CC0 de OpenGameArt, Freesound y Kenney. Los motores se generan en el juego.
+Sonidos (efectos.js): grabaciones de dominio publico (CC0 1.0), recortadas y comprimidas para el juego. Disparos y mecanismos: The Free Firearm Sound Library. Motores y arranque: Car Engine Sound Library, tomas CC0 (https://github.com/theworker02/car-engine-sound-library). Lanchas, helicoptero, ciudad, rio, catarata, pajaros, grillos, lluvia, sirena, pasos, golpes, choque, derrape, bocina y puertas: autores CC0 de OpenGameArt, Freesound y Kenney.
