@@ -158,7 +158,7 @@ const APPS_ON = {
 }; }
 { const p0 = pintaObj; pintaObj = function () { if (!enL() || MI) return p0(); const e = evento(), o = $('#obj'), s = document.createElement('small'), r = Math.ceil(resta()); s.textContent = `${RED.sala ? `${RED.mundo ? 'Mundo ' + RED.mundo : 'Sala ' + RED.cod} · ${RED.otros.size + 1} en línea` : estadoRed} · nivel ${nivel(O().xp)}`; o.textContent = ''; const d = Math.hypot(e.x - J.p.x, e.z - J.p.z) | 0; o.append(s, e.t === 'caja' && caido.de ? `Próximo evento en ${r} s` : e.t === 'zona' && d < 14 ? `Zona caliente: ${zona.s | 0} s sumados, faltan ${r}` : `${EV_N[e.t][2]} a ${d} m · ${r / 60 | 0}:${String(r % 60).padStart(2, 0)}`); }; }
 { const n0 = nuevoDia; nuevoDia = function () { if (!enL()) return n0(); const m = Math.random; Math.random = azar(Math.floor(Date.now() / 960000)); try { n0(); } finally { Math.random = m; } }; }
-{ const m0 = marcas; marcas = () => { const l = m0(); if (enL()) { const e = evento(); if (!(e.t === 'caja' && caido.de)) l.push({ x: e.x, z: e.z, c: '#ffd23f', s: '✦', obj: 1 }); } return l; }; }
+{ const m0 = marcas; marcas = () => { const l = m0(); if (enL()) { const e = evento(); if (!(e.t === 'caja' && caido.de)) l.push({ x: e.x, z: e.z, c: CAT[0][1], s: '✦', obj: 1 }); } return l; }; }
 { const c0 = caerJugador; caerJugador = async function (p) { if (enL() && ultMalo && ultMalo.t > tiempo - 4 && !J.arrestando) manda('baja', ultMalo.peer); O_salvo(); return c0(p); }; } function O_salvo() { J.salvo = tiempo + 20; ultMalo = null; }
 RED.pega = o => { ultMalo = { peer: o.peer, t: tiempo }; };
 let objT = 0; GANCHOS.inicio.push(() => {

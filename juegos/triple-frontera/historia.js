@@ -15,7 +15,7 @@ function cine(planos, actores = []) {
 }
 /* dos personas hablando en la vereda: plano general y contraplanos. líneas = [quién (0 = la otra persona, 1 = vos), texto] */
 function escena(s, tipo, lineas, alto) {
-  const r = s.r ?? 0, S = Math.sin(r), C = Math.cos(r), y = suelo(s.x, s.z), A = new Persona(esc, tipo, s.x + S * .75, s.z + C * .75, { r: r + Math.PI }), B_ = new Persona(esc, G.tipo, s.x - S * .75, s.z - C * .75, { r }); B_.piel(cuerpoDe(), { lentes: G.ropa.lentes, gorra: G.ropa.gorra && ACC[G.ropa.gorra][2] }); A.anim('quieto'); B_.anim('quieto');
+  const r = s.r ?? 0, S = Math.sin(r), C = Math.cos(r), y = suelo(s.x, s.z), A = new Persona(esc, tipo, s.x + S * .75, s.z + C * .75, { r: r + Math.PI }), B_ = new Persona(esc, G.tipo, s.x - S * .75, s.z - C * .75, { r }); B_.piel(cuerpoDe(), accDe()); A.anim('quieto'); B_.anim('quieto');
   let l = 1; const libre = (x, z) => !tapado(x, y + 1.6, z) && seVen({ x, y, z }, s); if (!libre(s.x + C * 2.4, s.z - S * 2.4) && libre(s.x - C * 2.4, s.z + S * 2.4)) l = -1;
   const pl = q => { const k = q ? -1 : 1, t = q ? B_ : A, h = (q ? B_ : A).t.mujer ? 1.5 : 1.58; return { c: [s.x - S * 1.35 * k + C * .95 * l, y + 1.66, s.z - C * 1.35 * k - S * .95 * l], c2: [s.x - S * 1.2 * k + C * .85 * l, y + 1.64, s.z - C * 1.2 * k - S * .85 * l], m: [t.p.x, y + h, t.p.z], v: 34, f() { A.anim(q ? 'quieto' : 'hablar'); B_.anim(q ? 'hablar' : 'quieto'); } }; };
   const P = []; if (alto) P.push({ c: [s.x + C * 9 * l - S * 5, y + 9, s.z - S * 9 * l - C * 5], c2: [s.x + C * 4.5 * l - S * 2, y + 2.6, s.z - S * 4.5 * l - C * 2], m: [s.x, y + 1.2, s.z], t: alto, s: 4.4, v: 48 }); for (const [q, t] of lineas) P.push({ ...pl(q), t }); return cine(P, [A, B_]);
