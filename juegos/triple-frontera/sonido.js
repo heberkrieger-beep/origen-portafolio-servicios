@@ -24,7 +24,7 @@ son.recarga = function (k) { const t = RECARGA[k]; if (!this.cin) { this.clic(18
 const MOTOR = { /* capas, regulador y tope (vueltas por minuto; en la lancha, golpes por segundo) */
   auto: ['m_auto', 1290, 4700], sport: ['m_sport', 1370, 6430], camion: ['m_camion', 968, 1320], moto: ['m_sport', 2100, 8000], lancha: ['m_lancha', 56, 78] };
 CINTA.m_camion[0][2] = 600; CINTA.m_camion[1][2] = 690;
-const tipoMotor = v => v.m.bote ? 'lancha' : v.m.moto ? 'moto' : /^(cupe|deportivo|hiper)$/.test(v.tipo) ? 'sport' : v.tipo === 'camion' || v.tipo === 'colectivo' ? 'camion' : 'auto';
+const tipoMotor = v => v.m.bote ? 'lancha' : v.m.moto ? 'moto' : (/^(cupe|deportivo|hiper)$/.test(v.tipo) || v.m.fl && v.m.v > 50) ? 'sport' : v.tipo === 'camion' || v.tipo === 'colectivo' ? 'camion' : 'auto';
 /* un pedazo de la cinta que gira sin parar. Devuelve la fuente */
 son.gira = function ([a, l], a_) { const s = this.c.createBufferSource(); s.buffer = this.cin; s.loop = true; s.loopStart = a + this.corr; s.loopEnd = a + this.corr + l; s.connect(a_); s.start(0, s.loopStart + Math.random() * l); return s; };
 /* ambiente en vuelta: se crea la primera vez que hace falta y devuelve su volumen. f = cuánto amplifica la toma */

@@ -31,6 +31,8 @@ Radio (carpeta musica): rock de dominio publico (CC0), los mismos temas de Rock 
 
 Texturas de calle, vereda, suelo, paredes, chapa, madera y hojas (carpeta tex): hechas a partir de materiales de ambientCG, dominio publico (CC0 1.0). https://ambientcg.com
 
-Carrocerías de los vehículos: creadas para este juego.
+Carrocerías de los vehículos: creadas para este juego, salvo las de flota.js.
+
+Autos de flota.js (Perrito, Cuis, Coatí, Golazo, Tatú, Rural, Yacaré, Zorro, Halcón, Torazo, Escolta, Sierrita, Kombina, Chata, Defensor, Evoluta, Toro, Surubí GT, Colibrí y Tucán): vienen de Fierros, otro juego de ORIGEN. Basados en "Grand Tourer", "Rear-Engine Sports Coupe", "Sport Sedan", "Muscle Coupe" y "Mid-Engine Supercar" de vinish.dev (https://vinish.dev/free-3d-models/), licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Fueron modificados, simplificados y convertidos.
 
 Sonidos (efectos.js): grabaciones de dominio publico (CC0 1.0), recortadas y comprimidas para el juego. Disparos y mecanismos: The Free Firearm Sound Library. Motores y arranque: Car Engine Sound Library, tomas CC0 (https://github.com/theworker02/car-engine-sound-library). Lanchas, helicoptero, ciudad, rio, catarata, pajaros, grillos, lluvia, sirena, gritos, pasos, golpes, choque, derrape, bocina y puertas: autores CC0 de OpenGameArt, Freesound y Kenney.

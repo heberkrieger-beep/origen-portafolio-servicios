@@ -215,6 +215,6 @@ class Vehiculo {
     }
     if (this.sir) { const on = this.sirena, k = (t * 5 | 0) % 2; this.sir[0].material.color.set(on && k ? '#ff2030' : '#401015'); this.sir[1].material.color.set(on && !k ? '#2a6bff' : '#101a40'); }
   }
-  poneRuedas(i) { const m = this.m; if (m.bote) return i; this.g.updateMatrixWorld(); for (const z of [m.ej, -m.ej]) for (const s of m.moto ? [0] : [-1, 1]) { _o.position.set(s * (m.W / 2 - .135), m.rr, z); _o.rotation.set(this.rod, z > 0 ? this.gir * .5 : 0, 0, 'YXZ'); _o.scale.set(m.moto ? .2 : .36, m.rr, m.rr); _o.updateMatrix(); _o.matrix.premultiply(this.g.matrixWorld); ruedas.setMatrixAt(i++, _o.matrix); } return i; }
+  poneRuedas(i) { const m = this.m; if (m.bote) return i; this.g.updateMatrixWorld(); for (const z of [m.ej, -m.ej]) for (const s of m.moto ? [0] : [-1, 1]) { _o.position.set(s * (m.via ?? m.W / 2 - .135), m.rr, z); _o.rotation.set(this.rod, z > 0 ? this.gir * .5 : 0, 0, 'YXZ'); _o.scale.set(m.moto ? .2 : .36, m.rr, m.rr); _o.updateMatrix(); _o.matrix.premultiply(this.g.matrixWorld); ruedas.setMatrixAt(i++, _o.matrix); } return i; }
   quitar() { this.esc.remove(this.g); this.mp.dispose(); VEH.delete(this); }
 }

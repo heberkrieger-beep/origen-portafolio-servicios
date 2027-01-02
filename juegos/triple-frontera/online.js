@@ -38,7 +38,7 @@ RED.oye = (o, e, mio) => {
   if (t === 'nohay') { const c = ESPERO.get(d); if (c) { ESPERO.delete(d); G.dinero += c.p * c.n; aviso('Ya se vendió: te devolvimos la plata'); } }
   if (t === 'entrega' && Array.isArray(d)) { const c = ESPERO.get(d[0]); if (!c) return; ESPERO.delete(d[0]); const n = Math.min(c.n, num(d[1], 0, c.n) | 0); G.dinero += c.p * (c.n - n); recibirB(c.k, n, c.c); aviso(`Compraste ${nomB(c.k, n)} a ${o.n}`); sumaXP(8); hito('mercado', 1); guardar(); refrescar?.(); }
 };
-const VENDIBLES = ['cupe', 'suv', 'pickup', 'camion', 'sedan', 'moto', 'hatch', 'furgon'], nomB = (k, n) => k.startsWith('a:') ? MOD[k.slice(2)].n.toLowerCase() : `${n} × ${BIENES[k][0].toLowerCase()}`;
+const VENDIBLES = [...Object.keys(MODELOS).map(k => 'f_' + k), 'cupe', 'suv', 'pickup', 'camion', 'sedan', 'moto', 'hatch', 'furgon'], nomB = (k, n) => k.startsWith('a:') ? MOD[k.slice(2)].n.toLowerCase() : `${n} × ${BIENES[k][0].toLowerCase()}`;
 function recibirB(k, n, c) { if (!n) return; if (k.startsWith('a:')) return void autoNuevo(k.slice(2), c); G.carga[k] = (G.carga[k] || 0) + n; }
 function globo(o, t) { if (o.gl) o.gl.removeFromParent(); const m = lienzo(512, 80, g => { g.font = '700 40px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; const w = g.measureText(t).width + 40; g.fillStyle = '#f4ecd8'; g.fillRect(256 - w / 2, 6, w, 62); g.fillStyle = '#1c1512'; g.fillText(t, 256, 52); }, false), s = o.gl = new T.Sprite(new T.SpriteMaterial({ map: m, depthTest: false })); s.scale.set(3.4, .53, 1); s.position.y = .55; s.position.x = 0; s.t = tiempo + 5; o.cart.parent.add(s); }
 /* fuegos artificiales */
